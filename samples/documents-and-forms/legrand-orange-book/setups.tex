@@ -1,0 +1,42 @@
+\definecolor[pinkor][h=FDE3D6]
+\definecolor[pinko][h=FFBE6F]
+
+\setuppapersize[A4][A4]
+
+
+\starttypescript [serif] [adventor]
+\definefontsynonym [SerifRegular]     [name:texgyreadventorregular]
+\definefontsynonym [SerifBold]        [name:texgyreadventorbold]
+\definefontsynonym [SerifItalic]      [name:texgyreadventoritalic]
+\definefontsynonym [SerifBoldItalic]  [name:texgyreadventorbolditalic]
+\stoptypescript
+
+\starttypescript [serif] [adventor]
+\definebodyfont [default] [rm] 
+    [tf= SerifRegular sa 1,
+     bf= SerifBold sa 1,
+     it= SerifItalic sa 1,
+     bi= SerifBoldItalic sa 1]
+\stoptypescript
+
+\starttypescript [adventor]
+\definetypeface [adventor] [rm] [serif] [adventor] [default] 
+\stoptypescript
+
+\setupbodyfont[adventor]
+
+
+
+
+
+\startreusableMPgraphic{beta}
+draw lmt_shade [
+path = fullsquare xscaled OverlayWidth yscaled OverlayHeight,
+direction = "center",
+alternative = "linear",
+colors = { "pinkor", "pinko" },
+]
+\stopreusableMPgraphic
+
+\defineoverlay	[beta] [\reuseMPgraphic{beta}]
+

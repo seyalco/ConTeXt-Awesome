@@ -1,0 +1,12 @@
+# Asset Ledger Protocol (git-alp) v1
+TARGET_RAW_PATH: shared/fonts/vazirmatn/m-Vazirmatn_wght.ttf
+TARGET_EXPORT_PATH: shared/fonts/vazirmatn/m-Vazirmatn_wght.ttf
+LAST_APPROVER: @seyalco
+
+[VERSION: 1]
+DATE: 2026-12-20
+AUTHOR: @seyalco
+NOTE: Initial deduplicated import into ConTeXt-Awesome
+EXPORT_SHA256: 696249a2c74b39ffdef55de4df2809c5b639d3ff80d618d8160a095d2fd49dca
+RAW_LINK: release://v1.0.0/assets/shared/fonts/vazirmatn/m-Vazirmatn_wght.ttf
+EXPORT_LINK: release://v1.0.0/assets/shared/fonts/vazirmatn/m-Vazirmatn_wght.ttf

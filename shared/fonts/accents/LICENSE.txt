@@ -1,0 +1,3 @@
+Accent Fonts Licensing Notice:
+- Nahid.ttf: SIL Open Font License (OFL) 1.1 — Saber Rastikerdar (https://github.com/rastikerdar/nahid-font)
+- Montserrat-SemiBold.ttf: SIL Open Font License (OFL) 1.1 — Julieta Ulanovsky

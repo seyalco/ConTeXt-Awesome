@@ -1,0 +1,178 @@
+\input{../../../shared/SearchPaths.ctx}
+%===============================================================================
+% METAPOST FRAME WITH SVG EMOJI DECORATIONS
+%===============================================================================
+% Description: Creates a decorative frame using MetaPost with:
+%              - PDF pattern-filled rectangle as main frame
+%              - SVG emoji decorations positioned around all four sides
+%              - Fully customizable spacing and emoji count
+%
+% Features:
+%   - Pattern-filled frame background from external PDF
+%   - Dynamic emoji placement on all four sides
+%   - Configurable spacing and emoji dimensions
+%   - Support for SVG images via lmt_svg
+%
+% Author: [Your Name]
+% License: [Your License]
+% Repository: https://github.com/[username]/context-metapost-emoji-frame
+% Date: 1404/07/25 (2025/10/17)
+%
+% Requirements:
+%   - ConTeXt LMTX (for lmt_svg support)
+%   - External files: creamypattern.png (pattern), smiling.svg (emoji)
+%===============================================================================
+
+\starttext
+
+hello
+\blank[2cm]
+
+\startMPcode
+beginfig(1);
+    
+    %===========================================================================
+    % CONFIGURATION SECTION
+    %===========================================================================
+    % All measurements and settings are centralized here for easy customization
+    %===========================================================================
+    
+    % ---------------------------------------------------------------------------
+    % Main Rectangle Dimensions
+    % ---------------------------------------------------------------------------
+    % Defines the boundaries of the pattern-filled frame
+    
+    numeric rect_left, rect_right, rect_bottom, rect_top;
+    rect_left   := 10mm;   % Left edge X coordinate
+    rect_right  := 150mm;  % Right edge X coordinate
+    rect_bottom := 0mm;    % Bottom edge Y coordinate
+    rect_top    := 90mm;   % Top edge Y coordinate
+    
+    % ---------------------------------------------------------------------------
+    % Emoji Display Settings
+    % ---------------------------------------------------------------------------
+    % Controls the size of emoji decorations
+    
+    numeric emoji_width;
+    emoji_width := 10mm;   % Width of each emoji (height scales proportionally)
+    
+    % ---------------------------------------------------------------------------
+    % Spacing Configuration
+    % ---------------------------------------------------------------------------
+    % Controls the distance between consecutive emojis
+    
+    numeric horizontal_spacing, vertical_spacing;
+    horizontal_spacing := 30mm;  % Spacing between emojis in top/bottom rows
+    vertical_spacing   := 20mm;  % Spacing between emojis in left/right columns
+    
+    % ---------------------------------------------------------------------------
+    % Emoji Count Settings
+    % ---------------------------------------------------------------------------
+    % Defines how many emojis appear on each side
+    
+    numeric num_emoji_horizontal, num_emoji_vertical;
+    num_emoji_horizontal := 6;  % Number of emojis per horizontal row (top/bottom)
+    num_emoji_vertical   := 6;  % Number of emojis per vertical column (left/right)
+    
+    % ---------------------------------------------------------------------------
+    % Position Reference Points
+    % ---------------------------------------------------------------------------
+    % Base coordinates for emoji rows and columns
+    
+    numeric bottom_row_y, top_row_y, left_col_x, right_col_x;
+    bottom_row_y := 0mm;     % Y coordinate for bottom row of emojis
+    top_row_y    := 100mm;   % Y coordinate for top row of emojis
+    left_col_x   := 0mm;     % X coordinate for left column of emojis
+    right_col_x  := 150mm;   % X coordinate for right column of emojis
+    
+    % ---------------------------------------------------------------------------
+    % External File Paths
+    % ---------------------------------------------------------------------------
+    % References to external graphics files
+    
+    string pattern_file, emoji_file;
+    pattern_file := "creamypattern.png";     % PDF file used as fill pattern for frame
+    emoji_file   := "smiling.svg";    % SVG file for emoji decorations
+    
+    %===========================================================================
+    % DRAWING SECTION
+    %===========================================================================
+    
+    % ---------------------------------------------------------------------------
+    % Step 1: Create and Fill Main Frame
+    % ---------------------------------------------------------------------------
+    % Draw the main rectangular frame with PDF pattern fill
+    
+    path main_rectangle;
+    main_rectangle := (rect_left, rect_bottom)    % Bottom-left corner
+                   -- (rect_right, rect_bottom)   % Bottom-right corner
+                   -- (rect_right, rect_top)      % Top-right corner
+                   -- (rect_left, rect_top)       % Top-left corner
+                   -- cycle;                      % Close path
+    
+    % Fill rectangle with pattern from external PDF
+    draw main_rectangle withpattern (btex \externalfigure[creamypattern.png] etex);
+    
+    % ---------------------------------------------------------------------------
+    % Step 2: Load Emoji Image
+    % ---------------------------------------------------------------------------
+    % Load SVG emoji with specified width (LMTX feature)
+    
+    picture emoji;
+    emoji := lmt_svg[
+        filename = emoji_file,    % SVG file path
+        width = emoji_width       % Desired width (auto-scales height)
+    ];
+    
+    % ---------------------------------------------------------------------------
+    % Step 3: Draw Emoji Decorations
+    % ---------------------------------------------------------------------------
+    % Place emojis around all four sides of the frame
+    
+    numeric counter;  % Loop counter variable
+    
+    % ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    % Bottom Row: Horizontal emojis along the bottom
+    % ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    for counter := 0 upto (num_emoji_horizontal - 1):
+        draw emoji shifted (
+            counter * horizontal_spacing,  % X position (evenly spaced)
+            bottom_row_y                   % Y position (fixed at bottom)
+        );
+    endfor;
+    
+    % ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    % Top Row: Horizontal emojis along the top
+    % ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    for counter := 0 upto (num_emoji_horizontal - 1):
+        draw emoji shifted (
+            counter * horizontal_spacing,  % X position (evenly spaced)
+            top_row_y                      % Y position (fixed at top)
+        );
+    endfor;
+    
+    % ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    % Left Column: Vertical emojis along the left side
+    % ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    for counter := 0 upto (num_emoji_vertical - 1):
+        draw emoji shifted (
+            left_col_x,                    % X position (fixed at left)
+            counter * vertical_spacing     % Y position (evenly spaced)
+        );
+    endfor;
+    
+    % ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    % Right Column: Vertical emojis along the right side
+    % ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    for counter := 0 upto (num_emoji_vertical - 1):
+        draw emoji shifted (
+            right_col_x,                   % X position (fixed at right)
+            counter * vertical_spacing     % Y position (evenly spaced)
+        );
+    endfor;
+    
+endfig;
+\stopMPcode
+
+\stoptext
+

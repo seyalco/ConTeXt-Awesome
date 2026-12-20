@@ -1,0 +1,26 @@
+%===============================================================================
+% Drawing Waves with MetaPost
+%===============================================================================
+
+\starttext
+
+\startMPcode
+  % Define wave start and end points
+  pair Astart, Aend;
+  Astart = (0, 5);
+  Aend = (40, 5);
+
+  % Repeat wave pattern horizontally
+  for i = 0 upto 5:
+    draw (Astart 
+      .. controls (5, 10) and (15, 0)
+      .. (20, 5)
+      .. controls (25, 10) and (35, 0)
+      .. Aend) shifted (2cm*i, 0);
+  endfor;
+\stopMPcode
+
+\page
+
+\stoptext
+

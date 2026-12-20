@@ -1,0 +1,75 @@
+\input{setups.tex}
+
+\starttext
+
+\startitemgroup[Question]
+
+\startitem
+ Which of the following sub - disciplines of biological sciences studies about the functions of living organisms and their parts?
+\startitemgroup[Question][columns,two]
+  \item
+Physiology
+  \item
+Cytology
+  \item
+Genetics
+  \item
+Zoology
+\stopitemgroup
+
+\item
+Which one of the following statements is the contribution of biology to the society?
+\startitemgroup[Question]
+  \item
+Reduce the rate of useful traditional practices
+  \item
+Increasing agricultural productivity
+  \item
+under evaluating the effect of deforestation
+  \item
+Introducing bad farming practices
+\stopitemgroup
+
+\item
+Which organism is correctly matched with its structure of locomotion?
+\startitemgroup[Question]
+  \item
+Euglena - cilia
+  \item
+Bacterium - flagellum
+  \item
+Amoeba - cilia
+  \item
+Paramecium - pseudopodia
+\stopitemgroup
+
+
+\item
+Which cellular part of a paramecium is important for absorption of soluble nutrients?
+\startitemgroup[Question][columns,two]
+  \item
+Pellicle
+  \item
+Cytoplasm
+  \item
+Gullet
+  \item
+knal pores
+\stopitemgroup
+
+\item
+technological innovation derived from knowledge of human eye is
+\startitemgroup[Question][columns,two]
+  \item
+car.
+  \item
+camera
+  \item
+airplane.
+  \item
+submarine.
+\stopitemgroup
+
+\stopitemgroup
+
+\stoptext

@@ -1,0 +1,35 @@
+\startchapter[reference=faq,title={🛠 FAQ & Troubleshooting}]
+
+\startsection[title={💰 {\bf Preferred & Alternate Payment Options}}]
+
+
+\startKeyNote{✅ Preferred:}
+USDC on Polygon — chosen for speed, security, and \em{ultra‑low} fees (\lettertilde{}\$0.01).
+\stopKeyNote
+
+\startKeyNote{💬 Want to use another cryptocurrency?}
+Just message me first. We can arrange payment in other major cryptocurrencies like BTC, ETH, USDT, BNB, and more.
+\stopKeyNote
+
+\startKeyNote{🔍 Important:}
+Before sending, we'll confirm the exact {\bf token & network} together. This ensures smooth transfers and prevents delays or extra fees.
+\stopKeyNote
+
+\stopsection
+
+\startsection[title={📱 {\bf Need Help?}}]
+
+\startitemize[packed]
+\item
+  Whenever you need help, just drop me a DM
+\item
+  Explain your issue clearly (screenshots welcome).
+\item
+  I usually respond within a few hours.
+\stopitemize
+
+\thinrule
+
+\stopsection
+
+\stopchapter

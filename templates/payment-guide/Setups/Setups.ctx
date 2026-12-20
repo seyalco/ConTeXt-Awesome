@@ -1,0 +1,120 @@
+% =========================================
+% File: Setups.ctx
+% Purpose: General template settings
+% =========================================
+
+% ---------- General Settings ------------
+\setuppapersize[B5]
+\setupinteraction[state=start]
+
+
+% ---------- Paragraph & Line Spacing ----
+\setupwhitespace[halfline]        % Paragraph spacing
+\setupinterlinespace[line=3ex]  % Line spacing
+\setuptolerance[tolerant]
+
+
+% ---------- Defined Highlights ----------
+\definehighlight[Important] [style=FontImportant, color=ColImportant]
+
+% ---------- Fancy Heads ----------
+
+\definehead
+  [fancysubject] 
+  [subject]      
+
+\setuphead
+  [fancysubject]  
+  [
+    align=center,  
+    style=\bfc,    
+    before={\blank[big]},  
+    after={\blank[2*big]},
+  ]
+
+
+% ---------- Horizontal Item List --------
+\defineconversion[EmojNum]
+  [1,
+   {\symbol[Faces:smiling]},
+   {\symbol[U_Faces:smile_square]},
+   {\symbol[Fruits:grape]}
+  ]
+
+\defineitemgroup[Horizontal]
+\setupitemgroup[Horizontal][each]
+  [EmojNum, packed, columns, three]
+  [color=blue,
+   %command=\Important,   
+   stopper=,
+   leftmargin=5mm,]
+
+
+% ---------- Poem Environment ------------
+
+%temporary:
+\usesymbols[mvs]
+
+\definefiller
+  [Cutline]
+  [left={\symbol[martinvogel 2][CutLeft]},
+   right={\symbol[Buildings:circus]},
+   symbol={\symbol[Filler:triangle_filler]},
+   method=broad,
+   width=20pt]
+
+\usecolors[crayola]
+
+\definedescription
+  [KeyNote]
+  [alternative=hanging,
+   width=\textwidth,    
+   margin=2em,
+   headcolor=DesertSand,
+   headcommand=\KeyNoteHead,
+   before={\begingroup\setupwhitespace[small]},
+   after={\endgroup\blank}]
+   
+
+\define[1]\KeyNoteHead{#1\blank[2ex]}
+
+\setuphead
+  [chapter]
+  [style={\tfc\bf}]  
+
+\setuphead[section]
+  [after={\blank[medium]},
+  style={\tfb\bf},
+  ]
+
+\definestartstop[Steps]
+  [before={\begingroup\setupwhitespace[5pt]\blank},
+  after={\endgroup}]
+
+\def\startHint#1{%
+  \blank[2*big]%
+  \startframedtext[frame=off,topframe=on,bottomframe=on,location=middle,width=.9\textwidth,rulethickness=1pt,framecolor=BlizzardBlue]%
+  {\color[Goldenrod]{\bf #1}} %
+}
+
+\def\stopHint{\stopframedtext}
+
+
+\defineitemgroup[StepList]
+\defineconversion[orangediamond][🔸,🔸,🔸]
+\setupitemgroup[StepList][1][n][
+  inbetween={\blank[small]},
+  color=BlizzardBlue, style=\bf,
+]
+
+\setupitemgroup[StepList][2][orangediamond][inbetween={\blank[halfline]},stopper=]
+
+\setupinteraction[
+  state=start,
+  color=RosePearl,
+]
+
+
+% =========================================
+% END OF FILE
+% =========================================

@@ -1,0 +1,12 @@
+# Asset Ledger Protocol (git-alp) v1
+TARGET_RAW_PATH: shared/fonts/pt-sans/PTSans-Bold.ttf
+TARGET_EXPORT_PATH: shared/fonts/pt-sans/PTSans-Bold.ttf
+LAST_APPROVER: @seyalco
+
+[VERSION: 1]
+DATE: 2026-12-20
+AUTHOR: @seyalco
+NOTE: Initial deduplicated import into ConTeXt-Awesome
+EXPORT_SHA256: 6233f84e139f226690649b3105c077b0f87ec24a23ca4a18ada298c962a06f4f
+RAW_LINK: release://v1.0.0/assets/shared/fonts/pt-sans/PTSans-Bold.ttf
+EXPORT_LINK: release://v1.0.0/assets/shared/fonts/pt-sans/PTSans-Bold.ttf

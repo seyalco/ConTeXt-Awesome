@@ -1,0 +1,12 @@
+# Asset Ledger Protocol (git-alp) v1
+TARGET_RAW_PATH: shared/symbols/colored_symbols/Faces/smiling.svg
+TARGET_EXPORT_PATH: shared/symbols/colored_symbols/Faces/smiling.svg
+LAST_APPROVER: @seyalco
+
+[VERSION: 1]
+DATE: 2026-12-20
+AUTHOR: @seyalco
+NOTE: Initial deduplicated import into ConTeXt-Awesome
+EXPORT_SHA256: 5d366100dee96c0feba70d139b21d2944d26e4aee73e31d2d8c16355d3e1c928
+RAW_LINK: release://v1.0.0/assets/shared/symbols/colored_symbols/Faces/smiling.svg
+EXPORT_LINK: release://v1.0.0/assets/shared/symbols/colored_symbols/Faces/smiling.svg

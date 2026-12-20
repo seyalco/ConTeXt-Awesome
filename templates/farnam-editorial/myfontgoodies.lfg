@@ -1,0 +1,13 @@
+% فایل: myshift-goodies.lfg
+return {
+    name = "myshift",
+    version = "1.00",
+    comment = "Shift font baseline",
+    author = "Your Name",
+    featuresets = {
+        default = {
+            yoffset = -0.5ex
+        }
+    }
+}
+

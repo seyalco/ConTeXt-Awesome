@@ -1,0 +1,21 @@
+% This file creates aliases for commands defined in 'Setups.ctx'.
+% Use it to create custom or language-specific names for your macros.
+% This is the ENGLISH TEMPLATE VERSION for developers of other languages.
+%
+% HOW TO USE:
+% 1. Replace "YourAlias" with a word or phrase in your language.
+% 2. Keep the structure of the commands intact.
+% 3. The original functionality is provided by commands defined in 'Setups.ctx'.
+% 4. This file is only a template — commands are commented out for guidance.
+%
+% Guidelines for defining aliases:
+% - Use \def for simple one-to-one command mappings.
+% - Use \protected\def for environments (\start...\stop) or complex macros.
+% - Follow TeX naming rules (no digits, hyphens, or special symbols).
+% - For languages with connected scripts, you can use ZWNJ (zero-width non-joiner)
+%   to improve readability in macro names without breaking them.
+%
+
+% === Document Direction Aliases
+
+

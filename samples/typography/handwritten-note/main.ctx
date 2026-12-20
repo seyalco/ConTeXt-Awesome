@@ -1,0 +1,30 @@
+% Handwritten / Personal Note Typescript with OpenType Shaping Features
+% Swap file:m-Lora-VariableFont_wght.ttf with any local handwritten TTF (e.g. Stanberry)
+\input{../../../shared/SearchPaths.ctx}
+\input{FontsLoader.ctx}
+
+\definefontfeature
+  [handnote]
+  [mode=node,language=dflt,script=arab,
+   init=yes,medi=yes,fina=yes,isol=yes,
+   liga=yes,dlig=yes,rlig=yes,clig=yes,
+   mark=yes,mkmk=yes,kern=yes,curs=yes]
+
+\starttypescript [serif] [HandNote]
+  \definefontsynonym [Serif] [file:m-Lora-VariableFont_wght.ttf] [features=handnote]
+\stoptypescript
+
+\starttypescript [serif] [HandNote]
+  \definebodyfont [default] [rm]
+    [tf=Serif sa 1.25]
+\stoptypescript
+
+\starttypescript [HandNote]
+  \definetypeface [HandNote] [rm] [serif] [HandNote] [default]
+\stoptypescript
+
+\setupbodyfont[HandNote]
+
+\starttext
+\dorecurse{4}{\input{knuth}\blank[medium]}
+\stoptext

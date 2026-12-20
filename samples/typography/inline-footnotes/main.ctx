@@ -1,0 +1,64 @@
+%===============================================================================
+% FILENAME: custom-footnotes-inline.tex
+%===============================================================================
+% DESCRIPTION:
+% This file demonstrates how to create custom inline footnotes in ConTeXt.
+% The footnotes appear directly in the text flow (not at the bottom of the page)
+% with custom vertical positioning to align properly with the baseline.
+%
+% KEY FEATURES:
+% - Custom note type called "Mynote"
+% - Notes appear inline within the text (location=text)
+% - Vertical offset adjustment for proper baseline alignment
+% - Works correctly with different text styles (roman, sans-serif, monospace)
+% - All notes are collected and displayed at the end using \placenotes
+%===============================================================================
+
+% Enable interactive features (required for clickable references)
+\setupinteraction[state=start]
+
+% Define custom text command for note markers
+% This adjusts the vertical position of note numbers by -0.2ex downward
+% to align them better with the baseline of surrounding text
+\define[1]\MyNoteTextcommand
+   {\offset[y=-0.2ex]{#1}}
+
+% Define a new note type called "Mynote"
+\definenote
+   [Mynote]
+
+% Configure the appearance and behavior of Mynote
+\setupnote
+   [Mynote]
+   [location=text,              % Notes appear inline in the text (not at page bottom)
+    textstyle=,                 % Use default text style for note markers
+    textcommand=\MyNoteTextcommand]  % Apply custom vertical offset
+
+\starttext
+
+%===============================================================================
+% Test 1: Note with default (roman) text style
+%===============================================================================
+\input{knuth}\Mynote{First note.}
+
+%===============================================================================
+% Test 2: Note with sans-serif text style
+%===============================================================================
+\startstyle[style=\ss]
+\input{knuth}\Mynote{Second note.}
+\stopstyle
+
+%===============================================================================
+% Test 3: Note with bold monospace text style
+%===============================================================================
+\startstyle[style=\tt\bf]
+\input{knuth}\Mynote{Third note.}
+\stopstyle
+
+%===============================================================================
+% Display all collected notes at this position
+%===============================================================================
+\placenotes[Mynote]
+
+\stoptext
+

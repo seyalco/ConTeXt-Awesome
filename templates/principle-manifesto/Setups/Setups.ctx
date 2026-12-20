@@ -1,0 +1,180 @@
+% =========================================
+% File: Setups.ctx
+% Purpose: General template settings
+% =========================================
+
+% ---------- General Settings ------------
+\setuppapersize[letter]
+\setupinteraction[state=start]
+
+
+% ---------- Paragraph & Line Spacing ----
+\setupwhitespace[halfline]        % Paragraph spacing
+\setupinterlinespace[line=3.4ex]  % Line spacing
+\setuptolerance[tolerant]
+
+
+% ---------- Defined Highlights ----------
+\definehighlight[Important] [style=FontImportant, color=ColImportant]
+
+% ---------- Fancy Heads ----------
+
+\definehead
+  [fancysubject] 
+  [subject]      
+
+\setuphead
+  [fancysubject]  
+  [
+    align=center,  
+    style=\bfc,    
+    before={\blank[big]},  
+    after={\blank[2*big]},
+  ]
+
+
+% ---------- Horizontal Item List --------
+\defineconversion[EmojNum]
+  [1,
+   {\symbol[Faces:smiling]},
+   {\symbol[U_Faces:smile_square]},
+   {\symbol[Fruits:grape]}
+  ]
+
+\defineitemgroup[Horizontal]
+\setupitemgroup[Horizontal][each]
+  [EmojNum, packed, columns, three]
+  [color=blue,
+   %command=\Important,   
+   stopper=,
+   leftmargin=5mm,]
+
+
+% ---------- Poem Environment ------------
+
+\defineconversion[partnames][One, Two, Three, Four, Five, Six, Seven, Eight, Nine, Ten]
+
+\define[1]\PartPrefix{Part #1:}
+
+\setupmixedcolumns[
+  distance=14mm,
+  tolerance=verytolerant,  % یا: strict, tolerant
+  blank={small,fixed},  % فاصله ثابت
+]
+
+\definehead[BodyChapter][chapter]
+\setuphead[BodyChapter][
+    style=\bfd,
+    conversion=partnames,
+    numbercommand=\PartPrefix,
+    sectionsegments=chapter,
+    insidesection={\startmixedcolumns[n=2]},
+    aftersection={\stopmixedcolumns},
+    ]
+
+\definehead[IntroChapter][title]  % از title به جای chapter
+\setuphead[IntroChapter][
+    style=\bfd,
+    insidesection={\begingroup\tfa},    
+    aftersection={\endgroup},
+    number=no,
+]
+
+%%%%%%%%%%%5
+\usecolors[crayola]
+\definecolor[lightgray][h=F4F9B6]
+\definecolor[accentgreen][h=8BC34A]
+\definecolor[ColSBright][h=FDD7E4] %PigPink
+\definecolor[ColSBleft][h=FAE7B5] %BananaMania
+\definecolor[darkaccentgreen][h=689F38]
+
+\startuseMPgraphic{section:background}
+  %horizontal gradient
+  fill OverlayBox enlarged (2mm,1mm) 
+    withshademethod "linear"
+    withshadevector (1,0)
+    withshadecolors (\MPcolor{ColSBright}, \MPcolor{ColSBleft});
+  
+  %vertical next line
+  fill (xpart ulcorner OverlayBox - 2mm, ypart ulcorner OverlayBox + 1mm) --
+       (xpart ulcorner OverlayBox - 2mm, ypart llcorner OverlayBox - 1mm) --
+       (xpart ulcorner OverlayBox, ypart llcorner OverlayBox - 1mm) --
+       (xpart ulcorner OverlayBox, ypart ulcorner OverlayBox + 1mm) -- cycle
+    withcolor \MPcolor{accentgreen};
+\stopuseMPgraphic
+
+
+\startuseMPgraphic{section:numberbackground}
+  fill fullcircle scaled 8mm 
+   withcolor \MPcolor{darkaccentgreen};
+\stopuseMPgraphic
+   
+\defineoverlay[sectionbg][\useMPgraphic{section:background}]
+\defineoverlay[sectionnubg][\useMPgraphic{section:numberbackground}]
+
+\define[2]\SectionWithBackground{%
+  \framed[
+    frame=off,
+    background=sectionbg,
+    offset=2mm,
+    width=broad,
+    align=flushleft,
+    strut=no,
+  ]{%
+    \hbox to \hsize{%
+      #2% عنوان بخش در سمت چپ
+      \hfill% فضای خالی تا انتها
+      \lower 1ex\hbox{%
+        \framed[
+          frame=off,
+          background=sectionnubg,
+          foregroundcolor=white,
+          offset=overlay,
+          width=1.5em,
+          height=1.5em,
+          align=middle,
+          strut=no,
+        ]{\bfb #1}%
+      }%
+    }%
+  }%
+}
+
+\define[1]\SectionTextWithBackground{%
+  \framed[
+    frame=off,
+    background=sectionbg,
+    offset=2mm,
+    width=fit,
+    align=flushleft,
+    strut=no,
+  ]{#1}
+}
+
+\definehead[IntroSection][subject]
+\setuphead[IntroSection][
+textcommand=\SectionTextWithBackground,
+number=no, style=\bfb
+]
+
+
+\definehead[BodySection][section]
+\setuphead[BodySection][
+  number=yes,
+  afterhead={\blank[2*big]},
+  sectionstopper={\blank[2*big]},
+  style={\bfb},
+%  strut=no,
+  command=\SectionWithBackground,
+  sectionsegments=section,
+]
+
+
+
+
+
+
+% =========================================
+% END OF FILE
+% =========================================
+

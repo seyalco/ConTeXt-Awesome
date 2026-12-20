@@ -1,0 +1,49 @@
+name: ALP Asset Verification & Vault Pipeline
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "design-log/**/*.log"
+      - "shared/**"
+      - "samples/**/assets/**"
+      - "templates/**/assets/**"
+  pull_request:
+    paths:
+      - "design-log/**/*.log"
+      - "shared/**"
+      - "samples/**/assets/**"
+      - "templates/**/assets/**"
+
+permissions:
+  contents: read
+
+jobs:
+  verify-alp:
+    name: Verify ALP Ledgers (SHA-256), Deduplication & Size Caps
+    runs-on: ubuntu-24.04
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate ALP ledgers, SHA-256 digests, dedup, and size caps
+        run: |
+          python3 build.py --verify
+          python3 -m unittest discover -s tests -v
+
+      - name: Report optional cloud vaulting status
+        if: github.event_name == 'push'
+        env:
+          HAS_DROPBOX: ${{ secrets.DROPBOX_TOKEN != '' }}
+          HAS_S3: ${{ secrets.S3_ACCESS_KEY != '' && secrets.S3_SECRET_KEY != '' }}
+        run: |
+          if [ "$HAS_DROPBOX" != "true" ] && [ "$HAS_S3" != "true" ]; then
+            echo "Cloud vaulting secrets (DROPBOX_TOKEN / S3_ACCESS_KEY) are not configured yet."
+            echo "ALP ledger integrity and SHA-256 verification passed. Binary assets are also packaged in GitHub Releases."
+          else
+            echo "Cloud vaulting secrets detected — ready for rclone vault sync."
+          fi

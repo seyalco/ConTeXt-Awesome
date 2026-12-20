@@ -1,0 +1,41 @@
+% Font Configuration — Variable Editorial Serif (Lora) + Color Emoji Fallback
+\input{FontsLoader.ctx}
+\input{FontFeatures.ctx}
+\input{FallbackFonts.ctx}
+
+\definefontfeature [lora-regular] [default] [axis={wght=400}]
+\definefontfeature [lora-medium]  [default] [axis={wght=500}]
+\definefontfeature [lora-semi]    [default] [axis={wght=600}]
+\definefontfeature [lora-bold]    [default] [axis={wght=700}]
+
+\starttypescript [serif] [PrincipleSerif]
+  \setups[fallbackfonts]
+  \definefontsynonym [SerifRegular]    [file:m-Lora-VariableFont_wght.ttf] [features=lora-regular]
+  \definefontsynonym [SerifItalic]     [file:m-Lora-VariableFont_wght.ttf] [features=lora-regular]
+  \definefontsynonym [SerifMedium]     [file:m-Lora-VariableFont_wght.ttf] [features=lora-medium]
+  \definefontsynonym [SerifSemiBold]   [file:m-Lora-VariableFont_wght.ttf] [features=lora-semi]
+  \definefontsynonym [SerifBold]       [file:m-Lora-VariableFont_wght.ttf] [features=lora-bold]
+  \definefontsynonym [SerifBoldItalic] [file:m-Lora-VariableFont_wght.ttf] [features=lora-bold]
+\stoptypescript
+
+\starttypescript [serif] [PrincipleSerif]
+  \definebodyfont [default] [rm]
+    [
+      tf=SerifRegular sa 1,
+      it=SerifItalic sa 1,
+      md=SerifMedium sa 1,
+      sm=SerifSemiBold sa 1,
+      bf=SerifBold sa 1,
+      bi=SerifBoldItalic sa 1,
+    ]
+\stoptypescript
+
+\starttypescript [PrincipleSerif]
+  \definetypeface [PrincipleSerif] [rm] [serif] [PrincipleSerif] [default] [fallbacks=myfallback]
+\stoptypescript
+
+\setupbodyfont[PrincipleSerif,rm]
+
+\definefont [FontHeader]    [file:Nahid.ttf*default at 10pt]
+\definefont [FontFooter]    [file:Nahid.ttf*default at 10pt]
+\definefont [FontImportant] [file:Montserrat-SemiBold.ttf*default at 11pt]

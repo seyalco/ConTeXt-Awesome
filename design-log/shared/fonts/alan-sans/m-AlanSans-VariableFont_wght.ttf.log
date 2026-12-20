@@ -1,0 +1,12 @@
+# Asset Ledger Protocol (git-alp) v1
+TARGET_RAW_PATH: shared/fonts/alan-sans/m-AlanSans-VariableFont_wght.ttf
+TARGET_EXPORT_PATH: shared/fonts/alan-sans/m-AlanSans-VariableFont_wght.ttf
+LAST_APPROVER: @seyalco
+
+[VERSION: 1]
+DATE: 2026-12-20
+AUTHOR: @seyalco
+NOTE: Initial deduplicated import into ConTeXt-Awesome
+EXPORT_SHA256: dcee0a6f9b30469774e733d4f32ff64f64967278b4cb3d9e8119be21adc78d31
+RAW_LINK: release://v1.0.0/assets/shared/fonts/alan-sans/m-AlanSans-VariableFont_wght.ttf
+EXPORT_LINK: release://v1.0.0/assets/shared/fonts/alan-sans/m-AlanSans-VariableFont_wght.ttf

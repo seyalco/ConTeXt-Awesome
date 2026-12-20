@@ -1,0 +1,13 @@
+\starttext
+\startMPcode
+path TopFrame, BottomFrame, RightFrame, LeftFrame;
+LeftFrame    := (0,0)--(0,1cm)--(-1cm,1cm)--(-1cm,2cm)--(0,2cm)--(0,3cm);
+TopFrame     := (0,3cm) -- (4cm,3cm);
+RightFrame   := (4cm,3cm) -- (4cm,0);
+BottomFrame  := (4cm,0) -- (0,0);
+
+path MyFrame;
+MyFrame := (LeftFrame)--(TopFrame)--(RightFrame)--(BottomFrame)--cycle;
+draw MyFrame withpen pencircle scaled 2mm withcolor blue;
+\stopMPcode   
+\stoptext

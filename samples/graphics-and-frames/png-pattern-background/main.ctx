@@ -1,0 +1,115 @@
+\input{../../../shared/SearchPaths.ctx}
+%===============================================================================
+% ADVANCED VERSION WITH MULTIPLE PATTERN OPTIONS
+%===============================================================================
+
+\startuseMPgraphic{PatternBackground}
+% SVG Definiton (commented)
+% picture svgpic;
+% svgpic := image (
+%     draw lmt_svg [filename = "smiling.svg", width = 10mm];
+%     setbounds currentpicture to
+%         boundingbox currentpicture enlarged 1mm;
+% );
+
+draw OverlayBox 
+    withpattern (
+        btex \externalfigure[creamypattern.png][width=30mm] etex
+    );
+
+%withpatternscale (1/2,1/2) ;
+\stopuseMPgraphic
+
+\defineoverlay[PatternBackground][\useMPgraphic{PatternBackground}]
+
+% -----------------------------------------------------------------------------
+% Multiple Frame Variants
+% -----------------------------------------------------------------------------
+
+% Variant 1: Basic pattern frame
+\defineframedtext[PatternFrame][
+    width=8cm,
+    height=8cm,
+    frame=off,
+    background=PatternBackground,
+    align=middle,
+    offset=5mm,
+]
+
+% Variant 2: With visible border
+\defineframedtext[PatternFrameBordered][
+    width=10cm,
+    height=6cm,
+    frame=on,
+    framecolor=darkred,
+    rulethickness=2pt,
+    background=PatternBackground,
+    align=middle,
+    offset=8mm,
+]
+
+% Variant 3: Rounded corners
+\defineframedtext[PatternFrameRounded][
+    width=broad,
+    height=7cm,
+    frame=on,
+    framecolor=darkblue,
+    corner=round,
+    radius=5mm,
+    background=PatternBackground,
+    align=flushleft,
+    offset=1cm,
+]
+
+\starttext
+
+% -----------------------------------------------------------------------------
+% Example 1: Basic Pattern Frame
+% -----------------------------------------------------------------------------
+
+\startPatternFrame
+{\tfc Text inside the patterned frame}
+
+\blank[medium]
+
+This frame has a patterned background created from a PNG image.
+\stopPatternFrame
+
+\page
+
+% -----------------------------------------------------------------------------
+% Example 2: Bordered Pattern Frame
+% -----------------------------------------------------------------------------
+
+\startPatternFrameBordered
+{\tfb Frame with border}
+
+\blank
+
+This version includes a red border.
+
+You can place additional content here.
+\stopPatternFrameBordered
+
+\page
+
+% -----------------------------------------------------------------------------
+% Example 3: Rounded Pattern Frame
+% -----------------------------------------------------------------------------
+
+\startPatternFrameRounded
+{\tfa Frame with rounded corners}
+
+\blank
+
+This frame has:
+\startitemize[packed]
+\item Rounded corners
+\item Blue border
+\item Left alignment
+\item Larger internal padding
+\stopitemize
+\stopPatternFrameRounded
+
+\stoptext
+

@@ -1,0 +1,4 @@
+Twemoji Mozilla (Twemoji.Mozilla.ttf)
+Artwork: Twitter / Jdecked Twemoji — licensed under CC-BY 4.0
+Font build: Mozilla — licensed under Apache License 2.0 / MPL-2.0
+Source: https://github.com/mozilla/twemoji-colr

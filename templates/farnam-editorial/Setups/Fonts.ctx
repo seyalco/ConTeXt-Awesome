@@ -1,0 +1,69 @@
+% Font Configuration — Lua Auto-Generated Variable Font Weight x Size Matrix
+\input{FontsLoader.ctx}
+\input{FontFeatures.ctx}
+\input{FallbackFonts.ctx}
+
+\definefontfeature [extralight] [axis={wght=200}]
+\definefontfeature [light]      [axis={wght=300}]
+\definefontfeature [regular]    [axis={wght=400}]
+\definefontfeature [medium]     [axis={wght=500}]
+\definefontfeature [semibold]   [axis={wght=600}]
+\definefontfeature [bold]       [axis={wght=700}]
+\definefontfeature [extrabold]  [axis={wght=800}]
+\definefontfeature [black]      [axis={wght=900}]
+
+\starttypescript [sans] [farnamsans]
+  \setups[fallbackfonts]
+  \definefontsynonym [SansExtralight] [file:m-AlanSans-VariableFont_wght.ttf] [features={default,extralight}]
+  \definefontsynonym [SansLight]      [file:m-AlanSans-VariableFont_wght.ttf] [features={default,light}]
+  \definefontsynonym [SansRegular]    [file:m-AlanSans-VariableFont_wght.ttf] [features={default,regular}]
+  \definefontsynonym [SansMedium]     [file:m-AlanSans-VariableFont_wght.ttf] [features={default,medium}]
+  \definefontsynonym [SansSemibold]   [file:m-AlanSans-VariableFont_wght.ttf] [features={default,semibold}]
+  \definefontsynonym [SansBold]       [file:m-AlanSans-VariableFont_wght.ttf] [features={default,bold}]
+  \definefontsynonym [SansExtrabold]  [file:m-AlanSans-VariableFont_wght.ttf] [features={default,extrabold}]
+  \definefontsynonym [SansBlack]      [file:m-AlanSans-VariableFont_wght.ttf] [features={default,black}]
+\stoptypescript
+
+\startluacode
+local weights = {
+  {short = "el", font = "SansExtralight"},
+  {short = "lf", font = "SansLight"},
+  {short = "tf", font = "SansRegular"},
+  {short = "md", font = "SansMedium"},
+  {short = "sb", font = "SansSemibold"},
+  {short = "bf", font = "SansBold"},
+  {short = "eb", font = "SansExtrabold"},
+  {short = "bl", font = "SansBlack"},
+}
+local sizes = {
+  {short = "",  scale = 1.000},
+  {short = "a", scale = 1.200},
+  {short = "b", scale = 1.440},
+  {short = "c", scale = 1.728},
+  {short = "d", scale = 2.074},
+  {short = "x", scale = 0.800},
+}
+local globalscale = 1.05
+context.starttypescript({"sans"}, {"farnamsans"})
+context("\\definebodyfont [default] [ss]")
+context("[")
+local defs = {}
+for _, size in ipairs(sizes) do
+  for _, weight in ipairs(weights) do
+    table.insert(defs, string.format("%s%s=%s sa %.3f", weight.short, size.short, weight.font, size.scale * globalscale))
+  end
+end
+context(table.concat(defs, ",\n      "))
+context("]")
+context.stoptypescript()
+\stopluacode
+
+\starttypescript [farnamsans]
+  \definetypeface [farnamsans] [ss] [sans] [farnamsans] [default] [fallbacks=myfallback]
+\stoptypescript
+
+\setupbodyfont[farnamsans,ss]
+
+\definefont [FontHeader]    [file:Nahid.ttf*default at 10pt]
+\definefont [FontFooter]    [file:Nahid.ttf*default at 10pt]
+\definefont [FontImportant] [file:Montserrat-SemiBold.ttf*default at 11pt]

@@ -1,0 +1,57 @@
+\setupbodyfontenvironment[default][em=SerifItalic]
+\startIntroChapter[title={Preface}]
+
+\blank[5*big]
+
+\startIntroSection[title={\quotation{Built to Last, Designed to Matter}}]
+
+\blank[4*big]
+
+\midaligned{%
+  \startframedtext[
+    width=.85\textwidth,
+    frame=off,
+    background=color,
+    backgroundcolor=gray:3,
+    leftoffset=1em,
+    rightoffset=1em,
+    topoffset=.75em,
+    bottomoffset=.75em
+  ]
+ {\it Hello.} Today, I want to explore a practical question: in our web-dominated world, 
+  why does PDF remain not just relevant, but often the {\it better choice} for certain 
+  types of content?
+  
+  \blank[medium]
+  
+  The web is powerful and ubiquitous, but PDF offers distinct advantages that matter 
+  for both creators and readers. Let's examine when and why.
+  \stopframedtext
+}
+
+\blank[3*big]
+
+\midaligned{\blackrule[width=.6\textwidth, height=.5pt]}
+
+\blank[2*big]
+
+\startframedtext[
+  width=.75\textwidth,
+  frame=off,
+  align=middle,
+  location=middle,
+  style=\bi,
+]
+In a digital landscape where content comes and goes, we create documents that endure—%
+{\em clear, beautiful,} and {\em self-contained}. Not just another post, but something 
+worth keeping.
+\stopframedtext
+
+\blank[big]
+
+\midaligned{\blackrule[width=.6\textwidth, height=.5pt]}
+
+\stopIntroSection
+
+\stopIntroChapter
+

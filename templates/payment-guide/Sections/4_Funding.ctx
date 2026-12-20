@@ -1,0 +1,69 @@
+\startchapter[reference=funding,title={💼 Preparing Your Wallet}]
+
+You'll be paying your invoice with {\bf USDC}, a digital dollar pegged 1:1 to the US Dollar.
+
+On the {\bf Polygon network}, you also need a small amount of {\bf POL} (Polygon's native coin, formerly MATIC) to cover the tiny transaction fee (“gas”).
+
+You'll need in your wallet:
+
+- {\bf USDC} --- Your payment amount.\\
+- {\bf POL} --- About \$1 worth for gas.
+
+\startHint{💡 Hint:}
+POL and USDC exist on the same network, so you can swap between them in your wallet --- but even swaps require a little POL for fees.
+\stopHint
+
+\startsection[title={🪙 Fund Your Wallet}]
+
+If you're new to crypto, the easiest way to start is to {\bf receive funds from someone else}.
+
+Share your {\bf public wallet address} (never your private key) with a friend or service provider.
+
+Once the funds arrive, you're ready to pay.
+
+You can also {\bf buy crypto directly from MetaMask} using its built-in “Buy” feature.
+
+This allows you to purchase POL, USDC, or other tokens via integrated providers without leaving the app.
+
+📺 Watch this tutorial: \goto{How to buy crypto on MetaMask mobile}[url(https://www.youtube.com/watch?v=vtjp3w8wSEg)]
+
+\stopsection
+
+\startsection[title={🔍 Verify Funds on PolygonScan}]
+
+\startStepList
+\item
+  Go to \goto{PolygonScan}[url(https://polygonscan.com)].
+\item
+  Paste your wallet address.
+\item
+  Check the latest transaction for the correct token (USDC or POL) and a “Completed” status.
+\stopStepList
+
+\stopsection
+
+\startsection[title={👁 Show USDC in MetaMask (If Hidden)}]
+
+\startStepList
+\item
+  In MetaMask \space ▶ \space {\bf Tokens} \space ▶ \space {\bf Import Tokens}.
+\item
+  Add native Polygon USDC:
+  \startStepList
+  \item
+    {\bf Contract:} \type{0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359}
+  \item
+    {\bf Symbol:} USDC
+  \item
+    {\bf Decimals:} 6
+  \stopStepList
+  
+  ⚠ Avoid similar tokens like \type{USDC.e}.
+\item
+  Confirm --- your USDC balance will be visible.
+\stopStepList
+
+\stopsection
+
+
+\stopchapter

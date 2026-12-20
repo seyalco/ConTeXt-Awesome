@@ -1,0 +1,190 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: context-awesome-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify repository & run unit tests
+        run: |
+          python3 build.py --verify
+          python3 -m unittest discover -s tests -v
+
+      - name: Install poppler-utils and zip
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils zip
+
+      - name: Cache ConTeXt LMTX installation
+        id: cache-lmtx
+        uses: actions/cache@v4
+        with:
+          path: ~/context-lmtx
+          key: context-lmtx-linux-64-v1
+
+      - name: Install ConTeXt LMTX (when cache misses)
+        if: steps.cache-lmtx.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p ~/context-lmtx
+          cd ~/context-lmtx
+          curl -fsSL https://lmtx.pragma-ade.com/install-lmtx/context-linux-64.zip -o context-linux-64.zip
+          unzip -q -o context-linux-64.zip
+          rm -f context-linux-64.zip
+          sh ./install.sh
+
+      - name: Compile all 21 samples, templates & PNG thumbnails
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/context-lmtx/tex/texmf-linux-64/bin:$PATH"
+          python3 build.py --all --thumbnails --jobs 4
+
+      - name: Resolve release version
+        id: meta
+        run: |
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            VER="${GITHUB_REF_NAME}"
+          else
+            VER="${{ inputs.tag }}"
+          fi
+          echo "version=${VER}" >> "$GITHUB_OUTPUT"
+
+      - name: Package release bundles & generate release notes
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist-release
+
+          # 1. Clean source archives (without .build/ or outputs/)
+          pkg="ConTeXt-Awesome-${VERSION}"
+          git archive --format=tar --prefix="${pkg}/" HEAD | tar -x -C dist-release
+          (cd dist-release && zip -rq "${pkg}-sources.zip" "${pkg}")
+          tar -C dist-release -czf "dist-release/${pkg}-sources.tar.gz" "${pkg}"
+          rm -rf "dist-release/${pkg}"
+
+          # 2. All compiled PDFs bundle + individual PDFs for 1-click download
+          mkdir -p "dist-release/${pkg}-pdfs"
+          cp outputs/*.pdf "dist-release/${pkg}-pdfs/"
+          cp outputs/build-report.json "dist-release/${pkg}-pdfs/"
+          (cd dist-release && zip -rq "${pkg}-pdfs.zip" "${pkg}-pdfs")
+          rm -rf "dist-release/${pkg}-pdfs"
+          cp outputs/*.pdf dist-release/
+
+          # 3. Rendered page-1 preview thumbnails bundle
+          mkdir -p "dist-release/${pkg}-previews"
+          cp outputs/previews/*.png "dist-release/${pkg}-previews/"
+          (cd dist-release && zip -rq "${pkg}-previews.zip" "${pkg}-previews")
+          rm -rf "dist-release/${pkg}-previews"
+
+          # 4. Deduplicated ALP binary assets bundle (fonts, textures, SVGs, AI QR artwork)
+          python3 - <<'PY'
+          import json, shutil
+          from pathlib import Path
+          import build
+
+          pkg = f"ConTeXt-Awesome-{build.os.environ['VERSION']}-assets"
+          out_dir = Path("dist-release") / pkg
+          out_dir.mkdir(parents=True, exist_ok=True)
+          for p in sorted(build.ROOT.rglob("*")):
+              top = p.relative_to(build.ROOT).parts[0]
+              if top in {".git", ".build", "outputs", "dist-release", "__pycache__"}:
+                  continue
+              if p.is_file() and (p.suffix.lower() in build.BINARY_ASSET_EXTS or p.name in {"OFL.txt", "LICENSE.txt"}):
+                  rel = p.relative_to(build.ROOT)
+                  dst = out_dir / rel
+                  dst.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(p, dst)
+          shutil.copytree(build.ROOT / "design-log", out_dir / "design-log")
+          PY
+          (cd dist-release && zip -rq "${pkg}-assets.zip" "${pkg}-assets")
+          rm -rf "dist-release/${pkg}-assets"
+
+          # 5. SHA-256 checksums for every release artifact
+          (cd dist-release && sha256sum ./*.zip ./*.tar.gz ./*.pdf > checksums.txt)
+
+          # 6. Auto-generate rich Markdown release notes table
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+
+          ver = os.environ["VERSION"]
+          catalog = json.loads(Path("catalog.json").read_text(encoding="utf-8"))
+          report = json.loads(Path("outputs/build-report.json").read_text(encoding="utf-8"))
+          by_id = {r["id"]: r for r in report["results"]}
+
+          lines = [
+              f"# ConTeXt-Awesome {ver}",
+              "",
+              f"Compiled cleanly with **ConTeXt LMTX `{report['context_version']}`** — **{report['passed']}/{report['total']}** samples & templates verified.",
+              "",
+              "## Bundles",
+              f"- **`ConTeXt-Awesome-{ver}-pdfs.zip`** — All {report['total']} compiled PDFs + `build-report.json`",
+              f"- **`ConTeXt-Awesome-{ver}-previews.zip`** — Page-1 PNG preview thumbnails for every sample",
+              f"- **`ConTeXt-Awesome-{ver}-assets.zip`** — Deduplicated open fonts, textures, SVGs & AI QR artwork with ALP `design-log/` SHA-256 ledgers",
+              f"- **`ConTeXt-Awesome-{ver}-sources.zip` / `.tar.gz`** — Complete clean source archive",
+              f"- **`checksums.txt`** — SHA-256 verification sums for every file",
+              "",
+              "## Compiled Samples & Templates",
+              "",
+              "| ID | Category | Pages | PDF Size | Key Techniques |",
+              "| :--- | :--- | :---: | :---: | :--- |",
+          ]
+          for entry in catalog["entries"]:
+              r = by_id[entry["id"]]
+              kb = f"{r['size_bytes'] / 1024:.1f} KB"
+              pages = r.get("pages") or "-"
+              tags = ", ".join(f"`{t}`" for t in entry["techniques"][:4])
+              lines.append(
+                  f"| [`{entry['id']}`](https://github.com/seyalco/ConTeXt-Awesome/blob/{ver}/{entry['path']}/README.md) "
+                  f"| {entry['category']} | {pages} | {kb} | {tags} |"
+              )
+          Path("dist-release/RELEASE_NOTES.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
+          ls -lh dist-release/
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          set -euo pipefail
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            echo "Release $VERSION already exists; updating assets and notes..."
+            gh release upload "$VERSION" dist-release/*.zip dist-release/*.tar.gz dist-release/*.pdf dist-release/checksums.txt --clobber
+            gh release edit "$VERSION" --notes-file dist-release/RELEASE_NOTES.md
+          else
+            gh release create "$VERSION" \
+              dist-release/*.zip \
+              dist-release/*.tar.gz \
+              dist-release/*.pdf \
+              dist-release/checksums.txt \
+              --target "$GITHUB_SHA" \
+              --title "ConTeXt-Awesome $VERSION" \
+              --notes-file dist-release/RELEASE_NOTES.md
+          fi

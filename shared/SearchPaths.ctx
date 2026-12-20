@@ -1,0 +1,59 @@
+% -*- coding: utf-8 -*-
+% Shared Recursive Search Path & External Figure Loader for ConTeXt-Awesome
+% Automatically discovers the repository root (marked by build.py), registers
+% shared/ assets (fonts, symbols, patterns, images, bibliography) AND local
+% sample folders (Setups/, Sections/, assets/) via \usepath and
+% \setupexternalfigures[directory={...}].
+
+\startluacode
+local lfs = require("lfs")
+
+local function normalize(p)
+    return (p:gsub("\\", "/"))
+end
+
+local function find_repo_root(start_dir)
+    local cur = normalize(start_dir)
+    while true do
+        if lfs.attributes(cur .. "/build.py", "mode") == "file" then
+            return cur
+        end
+        local parent = cur:match("(.+)/[^/]+$")
+        if not parent or parent == cur then
+            return nil
+        end
+        cur = parent
+    end
+end
+
+local function collect_tree(base_abs, out)
+    if lfs.attributes(base_abs, "mode") ~= "directory" then
+        return
+    end
+    table.insert(out, base_abs .. "/")
+    for entry in lfs.dir(base_abs) do
+        if entry ~= "." and entry ~= ".." and entry:sub(1, 1) ~= "." then
+            local full = base_abs .. "/" .. entry
+            if lfs.attributes(full, "mode") == "directory" then
+                collect_tree(full, out)
+            end
+        end
+    end
+end
+
+local cwd = normalize(lfs.currentdir())
+local repo = find_repo_root(cwd)
+local paths = { cwd .. "/" }
+
+for _, local_dir in ipairs({ "Setups", "Sections", "assets", "Sources", "Symbols" }) do
+    collect_tree(cwd .. "/" .. local_dir, paths)
+end
+
+if repo then
+    collect_tree(repo .. "/shared", paths)
+end
+
+local joined = table.concat(paths, ",")
+context("\\usepath[{" .. joined .. "}]")
+context("\\setupexternalfigures[directory={" .. joined .. "}]")
+\stopluacode

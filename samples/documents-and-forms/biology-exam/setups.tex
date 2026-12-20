@@ -1,0 +1,48 @@
+\setuppapersize[letter]
+
+%%layer
+\setuplayout[header=3cm,headerdistance=0.5cm,footer=0.8cm,height=24cm]
+
+%%header
+\startsetups[headertext]
+  \startframed[frame=off,align=middle,width=fit]\bf{
+    ADDIS ABABA CITY ADMINISTRATION EDUCATION BUREAU\\
+    GRADE EIGHT MODEL EXAM\\
+    BIOLOGY EXAMINATION\\
+    2012 / 2020
+    \emptylines[2]}
+  \stopframed
+\stopsetups
+
+\setupheadertexts[\directsetup{headertext}]
+\setupheadertexts[\bf{Number of Items: 64}][\bf{Time Allowed: 1 Hour}]
+
+
+%%footer
+
+\setupfootertexts[\bf{AACAEB, 2012/2020}][\bf{Biology}]
+
+\startuniqueMPgraphic{backfore}
+   draw bottomboundary OverlayBox
+   withcolor red withpen pencircle scaled 4pt
+   shifted (0,.34HeaderHeight);
+   setbounds currentpicture to OverlayBox ; 
+\stopuniqueMPgraphic
+
+\startuniqueMPgraphic{bakfore}
+   draw bottomboundary OverlayBox
+   withcolor blue withpen pencircle scaled 4pt
+   shifted (0,.32HeaderHeight);
+   setbounds currentpicture to OverlayBox ; 
+\stopuniqueMPgraphic
+
+\defineoverlay[backfore][\uniqueMPgraphic{backfore}]
+\defineoverlay[bakfore][\uniqueMPgraphic{bakfore}]
+
+\setupbackgrounds[footer][text][background={backfore,bakfore},backgroundoffset=10pt]
+
+%%iemgroups
+\defineitemgroup[Question]
+\setupitemgroup[Question][1][n,2*broad]
+\setupitemgroup[Question][2][A,joinedup]
+\setupitemgroup[Question][1] [inbetween={\blank[0.5cm]}]

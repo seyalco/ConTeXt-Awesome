@@ -1,0 +1,12 @@
+# Asset Ledger Protocol (git-alp) v1
+TARGET_RAW_PATH: shared/symbols/colored_symbols/Fruits/grape.svg
+TARGET_EXPORT_PATH: shared/symbols/colored_symbols/Fruits/grape.svg
+LAST_APPROVER: @seyalco
+
+[VERSION: 1]
+DATE: 2026-12-20
+AUTHOR: @seyalco
+NOTE: Initial deduplicated import into ConTeXt-Awesome
+EXPORT_SHA256: aa1676d340ec7947805ec020aaafd418d92f9d95fb30d37eb79939112a949d85
+RAW_LINK: release://v1.0.0/assets/shared/symbols/colored_symbols/Fruits/grape.svg
+EXPORT_LINK: release://v1.0.0/assets/shared/symbols/colored_symbols/Fruits/grape.svg

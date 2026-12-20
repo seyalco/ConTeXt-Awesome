@@ -1,0 +1,160 @@
+%===============================================================================
+% DYNAMIC TEXT BACKGROUNDS WITH METAPOST
+%===============================================================================
+% Description: Advanced text background system using MetaPost graphics
+% Features:
+%   - Dynamic multi-paragraph background rendering
+%   - Different styles for first, middle, and last paragraphs
+%   - Custom geometric shapes and colors
+%   - Automatic page breaking support
+%===============================================================================
+
+%===============================================================================
+% DOCUMENT SETUP
+%===============================================================================
+
+\setuppapersize[A5]
+\usecolors[svg]
+
+%===============================================================================
+% METAPOST GRAPHICS DEFINITION
+%===============================================================================
+% This graphic handles different paragraph types in a multi-paragraph background:
+%   - "single": Standalone paragraph with decorative circles/squares
+%   - "first":  Opening paragraph with rounded gray background
+%   - "middle": Intermediate paragraphs with green background
+%   - "last":   Closing paragraph with blue background
+%===============================================================================
+
+\startuseMPgraphic{mpos:par:color}
+  % Iterate through all paragraphs in the background
+  for i = 1 upto nofmultipars:
+    
+    % -------------------------------------------------------------------------
+    % SINGLE PARAGRAPH STYLE
+    % Used when background contains only one paragraph
+    % -------------------------------------------------------------------------
+    if multikind[i] = "single":
+      
+      % Draw rectangular frame around paragraph
+      draw (llcorner multipars[i]  % lower left corner
+         -- lrcorner multipars[i]  % lower right corner
+         -- urcorner multipars[i]  % upper right corner
+         -- ulcorner multipars[i]  % upper left corner
+         -- cycle);                % close path
+      
+      % Draw large red circle with square pen (4cm diameter, 2mm thickness)
+      draw fullcircle scaled 4cm 
+        withpen pensquare scaled 2mm 
+        shifted center multipars[i] 
+        withcolor red;
+      
+      % Draw green circle intersecting with square (2.25cm and 2cm)
+      draw ((fullcircle scaled 2.25cm) crossingunder (fullsquare scaled 2cm))
+        withpen pencircle scaled 1mm 
+        withcolor .625green;  % 62.5% green intensity
+      
+      % Draw red square outline (4cm, 1mm thickness)
+      draw (fullsquare scaled 4cm)
+        withpen pencircle scaled 1mm 
+        withcolor .625red;    % 62.5% red intensity
+    
+    % -------------------------------------------------------------------------
+    % FIRST PARAGRAPH STYLE
+    % Used for the opening paragraph in a multi-paragraph background
+    % -------------------------------------------------------------------------
+    elseif multikind[i] = "first":
+      
+      % Create path with enlarged margins and rounded corners
+      path p;
+      p := multipars[1] 
+        topenlarged 40pt       % Extra space at top
+        bottomenlarged 10pt    % Extra space at bottom
+        rightenlarged 3mm      % Right margin
+        leftenlarged 3mm       % Left margin
+        cornered 10mm;         % Rounded corners (10mm radius)
+      
+      % Fill with light gray background (95% white)
+      fill p withcolor 0.95white;
+      
+      % Draw black border
+      draw p withcolor black;
+    
+    % -------------------------------------------------------------------------
+    % MIDDLE PARAGRAPH STYLE
+    % Used for intermediate paragraphs between first and last
+    % -------------------------------------------------------------------------
+    elseif multikind[i] = "middle":
+      
+      % Fill entire paragraph area with green
+      fill multipars[i] withcolor green;
+      
+      % Add "MetaFun" label at bottom center
+      label.bot("MetaFun", origin);
+    
+    % -------------------------------------------------------------------------
+    % LAST PARAGRAPH STYLE
+    % Used for the closing paragraph in a multi-paragraph background
+    % -------------------------------------------------------------------------
+    elseif multikind[i] = "last":
+      
+      % Fill entire paragraph area with blue
+      fill multipars[i] withcolor blue;
+    
+    fi;
+  endfor;
+\stopuseMPgraphic
+
+%===============================================================================
+% TEXT BACKGROUND CONFIGURATION
+%===============================================================================
+% Define a text background that uses our custom MetaPost graphic
+% Parameters:
+%   - frame=off: Disable default frame
+%   - mp: Reference to MetaPost graphic
+%===============================================================================
+
+\definetextbackground
+  [framedbackground]      % Background name
+  [frame=off,             % No default frame
+   mp={mpos:par:color}]   % Use our custom MetaPost graphic
+
+%===============================================================================
+% DOCUMENT CONTENT
+%===============================================================================
+
+\starttext
+
+%-------------------------------------------------------------------------------
+% Example 1: Multi-paragraph background spanning multiple paragraphs
+%-------------------------------------------------------------------------------
+\startframedbackground
+  \input douglas          % Douglas Adams quote
+  \input lorem           % Lorem ipsum text
+  \input knuth           % Donald Knuth quote
+  \input ward            % Ward's example text
+  \input douglas         % Douglas Adams (repeated)
+  \input stork           % Stork story
+  This is textbackground with MetaPost graphics.
+\stopframedbackground
+
+\page
+
+%-------------------------------------------------------------------------------
+% Example 2: Single paragraph background
+%-------------------------------------------------------------------------------
+\startframedbackground
+  \input poe             % Edgar Allan Poe quote
+\stopframedbackground
+
+\page
+
+%-------------------------------------------------------------------------------
+% Example 3: Another example with Tufte text
+%-------------------------------------------------------------------------------
+\startframedbackground
+  \input tufte           % Edward Tufte quote
+\stopframedbackground
+
+\stoptext
+

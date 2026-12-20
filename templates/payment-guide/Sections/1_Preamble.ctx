@@ -1,0 +1,85 @@
+\startchapter[title={🌟 Project Payment Guide}]
+
+\defineframedtext[PaymentIntro]
+  [frame=off,
+   topframe=on,
+   bottomframe=on,
+   framecolor=Goldenrod,
+   rulethickness=2pt,
+   offset=1.5em,
+   align=middle,
+   width=broad,
+   before={\blank[2*big]},
+   after={\blank[2*big]}]
+
+\startPaymentIntro
+{\tfb ⚡ Fast · 🔒 Secure · 💰 Ultra‑Low Fee}
+
+\blank[medium]
+
+All project payments are in {\bf USDC} on the {\bf Polygon Network}.
+
+{\it Secure, nearly free, and always under your control.}
+\stopPaymentIntro
+
+\definecolor[DarkBlueCard][r=0.12, g=0.20, b=0.32] 
+\definecolor[ForestAsh][r=0.12, g=0.28, b=0.22]
+\definecolor[CalmCyan][r=0, g=0.75, b=0.85]
+\definecolor[CalmLime][r=0.4, g=0.85, b=0.25]
+
+
+\bTABLE[frame=off, offset=1.5em]
+\bTR
+  \bTD[width=0.5\textwidth, background=color, backgroundcolor=DarkBlueCard]
+    {\color[CalmCyan]{\tfb\bf 💬 Experienced Users}}
+    
+    \blank[small]
+    
+    {\bf Already know crypto?}
+    
+    \blank[small]
+    
+    ✅ Read \goto{FAQ}[faq] only.
+  \eTD
+  \bTD[width=0.5\textwidth, background=color, backgroundcolor=ForestAsh]
+    {\color[CalmLime]{\tfb\bf 📚 Beginners}}
+    
+    \blank[small]
+    
+    {\bf New to crypto?}
+    
+    \blank[small]
+    
+    Follow step-by-step guides:
+    
+    \goto{1. Setup Wallet}[setupwallet]
+    
+    \goto{2. Wallet Address}[walletaddress]
+    
+    \goto{3. Funding}[funding]
+    
+    \goto{4. Payment}[payment]
+    
+    \blank[small]
+    
+    {\it ⏱ 15–20 min first time}
+  \eTD
+\eTR
+\eTABLE
+
+
+\blank[2*big]
+\startKeyNote{💡 Why We Use This:}
+
+  {\bf 🔒 Secure:} You control your wallet & keys
+
+  {\bf ⚡ Fast:} Payments confirm in seconds
+
+  {\bf 💸 Low Fees:} A fraction of traditional payment costs
+
+  {\bf 🌍 Global:} Works anywhere, no bank needed
+\stopKeyNote
+
+
+
+\stopchapter

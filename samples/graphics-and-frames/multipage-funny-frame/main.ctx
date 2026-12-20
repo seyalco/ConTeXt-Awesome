@@ -1,0 +1,142 @@
+% =============================================================================
+% Custom Framed Environment with Heading and Body
+% =============================================================================
+% Description:
+%   Creates a beautiful framed block combining:
+%   - TABLE for the heading section with a decorative left green line
+%   - textbackground for the body content with green side borders and blue bottom
+%
+% Features:
+%   ✓ Automatic page breaking (content can span across multiple pages)
+%   ✓ Customizable borders using MetaPost (colors, widths, styles)
+%   ✓ Clean separation between heading and body sections
+%   ✓ Easy to extend with additional MetaPost shapes and effects
+%
+% Usage:
+%   \startmymacro{Your Heading Text}
+%     Your body content here...
+%     Can span multiple pages automatically.
+%   \stopmymacro
+%
+% Components:
+%   1. table:leftframe    - Green vertical line for heading
+%   2. framedtext         - Multi-border frame for body text
+%   3. \startmymacro      - Combined macro for easy usage
+% =============================================================================
+
+
+% -----------------------------------------------------------------------------
+% 1. TEXT HEAD - MetaPost Graphic for Table Left Frame
+% -----------------------------------------------------------------------------
+% Draws a vertical green line on the left side of the heading table cell
+% The line extends slightly beyond the cell boundaries for visual continuity
+% -----------------------------------------------------------------------------
+\startuseMPgraphic{table:leftframe}
+    numeric w, h;
+    w := OverlayWidth;
+    h := OverlayHeight;
+
+    tablediff := -1.8pt;  % Offset to align with body frame
+
+    % Draw vertical green line
+    draw (tablediff, -1mm) -- (tablediff, h)
+        withpen pencircle scaled 2pt
+        withcolor (0, 0.6, 0);
+
+    % Set bounds to match overlay dimensions
+    setbounds currentpicture to unitsquare xyscaled(w, h);
+\stopuseMPgraphic
+
+% Define overlay for use in table cells
+\defineoverlay[Tleftframe][\useMPgraphic{table:leftframe}]
+
+
+% -----------------------------------------------------------------------------
+% 2. TEXT BODY - MetaPost Graphic for Framed Text Background
+% -----------------------------------------------------------------------------
+% Creates borders around body text paragraphs:
+%   - Left border:   Green (2pt)
+%   - Right border:  Green (2pt)
+%   - Bottom border: Blue (2pt)
+% Supports multi-page content with automatic border continuation
+% -----------------------------------------------------------------------------
+\startuseMPgraphic{mpos:region:framedtext}
+    numeric linewidth; linewidth := 2pt;
+    color greencolor; greencolor := (0, 0.6, 0);
+    color bluecolor;  bluecolor  := (0, 0.4, 0.8);
+
+    % Loop through all paragraph regions (handles page breaks)
+    for i = 1 upto nofmultipars:
+        % Left border (green)
+        draw leftboundary multipars[i] shifted (-2pt, 0)
+            withpen pencircle scaled linewidth
+            withcolor greencolor;
+
+        % Right border (green)
+        draw rightboundary multipars[i] shifted (2pt, 0)
+            withpen pencircle scaled linewidth
+            withcolor greencolor;
+
+        % Bottom border (blue)
+        draw bottomboundary multipars[i] shifted (0, -2pt)
+            withpen pencircle scaled linewidth
+            withcolor bluecolor;
+    endfor;
+\stopuseMPgraphic
+
+% Define textbackground style using the MetaPost graphic
+\definetextbackground[framedtext][
+    location=paragraph,
+    mp=mpos:region:framedtext,
+]
+
+
+% -----------------------------------------------------------------------------
+% 3. CUSTOM MACRO - Combined Heading and Body Environment
+% -----------------------------------------------------------------------------
+% \startmymacro{heading} ... \stopmymacro
+%
+% Creates a complete framed block:
+%   - Heading: Two-column table with green left line and "MyText" label
+%   - Body: Framed text region with green/blue borders
+% -----------------------------------------------------------------------------
+\def\startmymacro#1{%
+  % Heading section (TABLE with two cells)
+  \bTABLE
+    \bTR
+      % Left cell: Heading text with green line background
+      \bTD[
+        width=broad,
+        frame=off,
+        background=Tleftframe,
+        loffset=-1mm  % Align text with left frame line
+      ]%
+        #1%
+      \eTD
+
+      % Right cell: Static label text
+      \bTD[align=middle, width=fit]%
+        MyText%
+      \eTD
+    \eTR
+  \eTABLE
+
+  % Start body section with framed background
+  \starttextbackground[framedtext]
+}
+
+\def\stopmymacro{%
+  \stoptextbackground
+}
+
+
+% -----------------------------------------------------------------------------
+% 4. EXAMPLE USAGE
+% -----------------------------------------------------------------------------
+\starttext
+
+  \startmymacro{hello}
+    \input{ward}
+  \stopmymacro
+
+\stoptext

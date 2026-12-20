@@ -1,0 +1,86 @@
+\startchapter[reference=payment,title={🧾 How to Pay Your Invoice with Crypto}]
+
+Use this guide for a fast and secure payment.
+
+\startsection[title={Fill in Transaction Details}]
+
+The easiest and safest way to pay is by scanning the {\bf QR code} I will provide you.
+
+\startStepList
+\item
+  In your wallet app (e.g., MetaMask), tap {\bf \quotation{Send}} and then select the {\bf \quotation{Scan QR code}} option.
+\item
+  Scan the code. The address, amount, and network will be filled in for you automatically.
+\item
+  {\bf Before you confirm, quickly verify the details:}
+  \startStepList
+  \item
+    {\bf Asset:} Is it {\bf USDC}?
+  \item
+    {\bf Network:} Is it {\bf Polygon}?
+  \item
+    {\bf Amount:} Does it match the invoice?
+  \item
+    {\bf Recipient:} Does the address match the one I provided?
+  \stopStepList
+\item
+  If everything is correct, tap {\bf \quotation{Confirm}} to approve the transaction.
+\stopStepList
+
+\startHint{🔒 You are always in control}
+Scanning a QR code only fills in details; it does not automatically send your funds. The final approval is always up to you.
+\stopHint
+
+\stopsection
+
+\startsection[title={Send Proof of Transaction}]
+
+\startStepList
+\item
+  Go to your wallet's transaction history (the \quotation{Activity} tab in MetaMask).
+\item
+  Tap on the payment you just sent and select {\bf \quotation{View on Explorer}} or {\bf \quotation{View on PolygonScan.}}
+\item
+  {\bf Copy the URL (the web address)} from your browser and send it to me.
+\stopStepList
+
+Once I receive the link, I will confirm the payment within minutes, and work on your project will begin immediately! 🚀
+
+\stopsection
+
+
+\startsection[title={Troubleshooting & FAQs}]
+
+\startKeyNote{❗ Wrong Balance After Payment?}
+This is usually a temporary display bug. Refresh your wallet, or check your real balance on \goto{{\bf PolygonScan}}[url(https://polygonscan.com/)] by pasting your wallet address.
+\stopKeyNote
+
+\startKeyNote{❗ \quotation{Insufficient funds} Error?}
+Add more {\bf USDC} (payment) or {\bf POL} (for network fee).
+\stopKeyNote
+
+\startKeyNote{❗ Transaction Pending or Failed?}
+    {\bf 🔸 Failed:} Your funds are still in your wallet --- try again.
+
+    {\bf 🔸 Pending > 10 min:} Contact me.
+\stopKeyNote
+
+\startKeyNote{❗ Sent the Wrong Amount?}
+  Contact me immediately to fix it.
+\stopKeyNote
+
+
+\startHint{⚠ IMPORTANT:}
+Blockchain payments are {\bf final and irreversible} --- always double‑check asset ({\bf USDC}), amount, network ({\bf Polygon}), and address before confirming.
+\stopHint
+
+\stopsection
+
+
+\startsection[title={🎓 {\bf Final Tip}}]
+
+Your first payment may feel complex. Once set up, future transactions will be quick and secure.
+\stopsection
+
+
+\stopchapter

@@ -1,0 +1,38 @@
+%بسم الله الرحمن الرحیم
+%اللهم صل علی محمد و آل محمد و عجل فرجهم و العن اعدائهم اجمعین
+\setuppapersize[A4]
+
+\starttext
+besmellah il-arrahamn il-arrahim\\
+
+this are my experience with metapost
+
+\startMPcode
+  pair A, B, C, D;
+  A:=(0,0); B:=(1cm,0);
+  C:=(1cm,1cm); D:=(0,1cm);
+  draw A--B--C--D--cycle withcolor red;
+  draw A--C;
+  draw B--D;
+  draw A withpen pencircle scaled 4bp;
+  draw B withpen pencircle scaled 10bp;
+  draw C withpen pencircle scaled 4bp;
+  draw D withpen pencircle scaled 4bp;
+\stopMPcode
+
+another shape we can design is:
+
+\startMPcode
+beginfig(15)
+pair a;
+a = right*15mm;
+draw a
+for i=30 step 30 until 3600:
+.. a rotated i
+scaled ((3600-i)/3600)
+endfor;
+endfig;
+\stopMPcode
+
+
+\stoptext

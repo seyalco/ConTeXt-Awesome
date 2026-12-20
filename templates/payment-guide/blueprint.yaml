@@ -1,0 +1,40 @@
+main:
+  name: "payment-method"
+  description: "A modern, minimalist instruction for how to pay via crypto-currencies"
+  tags:
+    - "payment"
+    - "printed"
+    - "business"
+    - "colored"
+
+requirements:
+  context_version: "2026.07.29"
+
+author:
+  name: "Seyal"
+  github: "https://github.com/seyalco"
+  mastodon: "https://mastodon.social/@seyalzavira"
+
+flavour:
+  lang:
+    - "en"
+#    - "nl"
+  size:
+    - "printed"
+#    - "mobile"
+#    - "screen"
+
+assets:
+  url: "https://asssets.seyalcraft.net/payment-method"
+
+sources_tree:
+  Fonts:
+    - "Vazirmatn-Regular.ttf"
+    - "Vazirmatn-Bold.ttf"
+  Images:
+    - "logo-placeholder.png"
+    - "diagram1.png"
+  Symbols:
+    colore_symbols:
+      Physics:
+        - "atom.svg"

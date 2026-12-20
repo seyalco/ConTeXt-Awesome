@@ -1,0 +1,152 @@
+\setupinteraction[state=start]
+
+% Setup different field styles
+\setupfield[shortString][reset,horizontal][
+  width=40mm,
+  height=1.8em,
+  frame=on,
+  framecolor=darkblue,
+  background=color,
+  backgroundcolor=lightyellow,
+  offset=1mm,
+  option=printable
+]
+
+\setupfield[longString][reset,horizontal][
+  width=80mm,
+  height=1.8em,
+  frame=on,
+  framecolor=darkblue,
+  background=color,
+  backgroundcolor=lightyellow,
+  offset=1mm,
+  option=printable
+]
+
+\setupfield[numberField][reset,horizontal][
+  width=30mm,
+  height=1.8em,
+  frame=on,
+  framecolor=darkred,
+  background=color,
+  backgroundcolor=lightgray,
+  offset=1mm,
+  align=flushright,
+  option=printable
+]
+
+\setupfield[checkField][reset][
+  width=5mm,
+  height=5mm,
+  frame=on,
+  framecolor=darkgreen,
+  option=printable
+]
+
+% Define all fields
+\definefield[StudentName][line][longString][][John Doe]
+\definefield[StudentID][line][shortString][][12345]
+\definefield[Age][line][numberField][][18]
+\definefield[Email][line][longString][][student@university.edu]
+\definefield[Phone][line][shortString][][555-1234]
+
+\definefield[Math][line][numberField][][0]
+\definefield[Physics][line][numberField][][0]
+\definefield[Chemistry][line][numberField][][0]
+\definefield[Biology][line][numberField][][0]
+
+\definefield[Active][check][checkField][][yes]
+\definefield[Graduated][check][checkField][][no]
+
+\starttext
+
+\startalignment[middle]
+{\tfc\bf Student Registration Form}
+\blank[small]
+{\tf Please click on any field to edit the information}
+\stopalignment
+
+\blank[big]
+
+% Personal Information Table
+{\tfb\bf Personal Information}
+\blank[medium]
+
+\bTABLE[frame=off,width=fit]
+\bTR
+  \bTD[width=3cm] Full Name: \eTD
+  \bTD \field[StudentName] \eTD
+  \bTD[width=1cm] \eTD
+  \bTD[width=3cm] Student ID: \eTD
+  \bTD \field[StudentID] \eTD
+\eTR
+\bTR
+  \bTD Age: \eTD
+  \bTD \field[Age] \eTD
+  \bTD \eTD
+  \bTD Phone: \eTD
+  \bTD \field[Phone] \eTD
+\eTR
+\bTR
+  \bTD Email: \eTD
+  \bTD[nc=4] \field[Email] \eTD
+\eTR
+\eTABLE
+
+\blank[2*big]
+
+% Academic Records Table
+{\tfb\bf Academic Records}
+\blank[medium]
+
+\bTABLE[frame=on,width=broad]
+\bTABLEhead
+\bTR[style=bold,background=color,backgroundcolor=lightgray]
+  \bTH Subject \eTH
+  \bTH Grade (0-100) \eTH
+  \bTH Status \eTH
+\eTR
+\eTABLEhead
+\bTABLEbody
+\bTR
+  \bTD Mathematics \eTD
+  \bTD \field[Math] \eTD
+  \bTD Pass/Fail \eTD
+\eTR
+\bTR
+  \bTD Physics \eTD
+  \bTD \field[Physics] \eTD
+  \bTD Pass/Fail \eTD
+\eTR
+\bTR
+  \bTD Chemistry \eTD
+  \bTD \field[Chemistry] \eTD
+  \bTD Pass/Fail \eTD
+\eTR
+\bTR
+  \bTD Biology \eTD
+  \bTD \field[Biology] \eTD
+  \bTD Pass/Fail \eTD
+\eTR
+\eTABLEbody
+\eTABLE
+
+\blank[2*big]
+
+% Status checkboxes
+{\tfb\bf Status}
+\blank[medium]
+
+\startitemize[packed]
+\item Currently Active Student: \field[Active]
+\item Graduated: \field[Graduated]
+\stopitemize
+
+\blank[2*big]
+
+\startalignment[middle]
+{\it Click on any yellow or gray field above to edit the values directly in this PDF!}
+\stopalignment
+
+\stoptext
+

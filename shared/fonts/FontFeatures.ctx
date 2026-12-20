@@ -1,0 +1,72 @@
+% =========================================================
+% FontFeatures.ctx
+%
+% This file defines reusable sets of OpenType font features.
+% These feature sets can be applied to fonts throughout the project
+% to ensure consistency and keep the main document clean.
+%
+% Usage:
+%   \definefont[MyFont][fontname*feature-name at 12pt]
+%   Example: \definefont[MainText][FarsiFont*Farsi at 12pt]
+%
+% ---------------------------------------------------------
+% Inspecting Font Features:
+%
+% You can explore available parameters, OpenType features, 
+% grouped by type, and design axes of any font with:
+%
+%   \usemodule[fonts-variable]
+%   \starttext
+%     \showfontvariations[font=file:recursive.ttf]
+%   \stoptext
+%
+% This will generate a PDF document containing:
+%   - All parameters available for the selected font
+%   - All OpenType features (grouped by type: GSUB, GPOS, etc.)
+%   - Design axes (Note: these cannot be directly accessed by the user)
+%   - Predefined instances showing values for each design axis
+%
+% Tip:
+%   Replace "recursive.ttf" with the path/name of your own font file
+%   to see its specific features and available variations.
+%
+% =========================================================
+
+
+% ----------  Font Features ----------
+
+% Proper Emoji rendering:
+\definefontfeature [EmojiUse] [default] % Use default base settings
+  [
+    ccmp=yes,  % Enable glyph composition/decomposition (needed for emojis with skin tones or ZWJ sequences)
+    colr=yes,  % Enable Color Layers (COLR) for color vector-based emojis
+    svg=yes,   % Enable embedded SVG glyph rendering (used in some emoji fonts)
+    sbix=yes   % Enable embedded bitmap glyphs (SBIX) for high-quality bitmap-based emojis
+  ]
+
+% تعریف یک fontfeature استاندارد برای زبان فارسی
+\definefontfeature [FarsiParstoo]
+  [mode=node,
+   language=dflt,
+   script=arab,
+   init=yes,medi=yes,fina=yes,isol=yes,
+   liga=yes,dlig=yes,rlig=yes,clig=yes,
+   mark=yes,mkmk=yes,
+   curs=yes, % Essential for correct letter connections in Persian.
+   kern=no, % Avoids conflict with 'curs' feature in complex Arabic scripts.
+   ] 
+
+\definefontfeature [FarsiVazirmatn]
+  [mode=node,
+   language=dflt,
+   script=arab,
+   init=yes,medi=yes,fina=yes,isol=yes,
+   liga=yes,dlig=yes,rlig=yes,clig=yes,
+   mark=yes,mkmk=yes,
+   curs=yes, % Essential for correct letter connections in Persian.
+   kern=no, % Avoids conflict with 'curs' feature in complex Arabic scripts.
+   ] 
+
+
+   
+   

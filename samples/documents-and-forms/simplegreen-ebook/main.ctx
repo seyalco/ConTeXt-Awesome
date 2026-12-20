@@ -1,0 +1,268 @@
+\input{../../../shared/SearchPaths.ctx}
+\input{FontsLoader.ctx}
+%purpose: Screen %beacuse its our first and then we also produce printed version
+%\usemodule[ipsum]
+%\setuplayout[grid=yes]
+%\showgrid
+%\showmakeup[line]
+
+\setuppapersize[B5]
+
+%%%%%%%%%%FONTS%%%%%%%%%%%%%%
+%defint font fallback with its features:
+\startsetups [fallbackfonts]
+\definefontfeature  [Emojiuse][default][ccmp=yes,colr=yes,dist=yes]
+\definefontfeature  [mycolored][default][cmcp=yes,dist=yes,colr=yes,svg=yes,sbix=yes]
+% Windows Segoe UI Emoji replaced by portable bundled Twemoji Mozilla
+\definefontfallback [myfallback][file:Twemoji.Mozilla.ttf*mycolored][0x2000-0x2BFF,0x2600-0x27BF,0x1F000-0x1FAFF][force=no,check=no]
+\stopsetups
+
+%defining our typescript:
+\starttypescript [serif] [ptsans]
+\setups[fallbackfonts]
+\definefontsynonym [SerifRegular]      [file:PTSans-Regular.ttf] [features=default]
+\definefontsynonym [SerifBold]         [file:PTSans-Bold.ttf] [features=default]
+\definefontsynonym [SerifItalic]       [file:PTSans-Italic.ttf] [features=default]
+\stoptypescript
+
+\starttypescript [serif] [ptsans]
+\definebodyfont [default] [rm] 
+    [tf= SerifRegular sa 1,
+     bf= SerifBold sa 1,
+     it= SerifItalic at 10pt]
+\stoptypescript
+
+\starttypescript [ptsans]
+\definetypeface [ptsans] [rm] [serif] [ptsans] [default] [fallbacks=myfallback]
+\stoptypescript
+
+\setupbodyfont[ptsans]
+
+
+\definefont [ParagraphHeading] [file:Montserrat-SemiBold.ttf*default at 15pt] % Original used DancingScript-Bold
+%%%%%%%%%%%%%HEADINGS%%%%%%%%%%%
+\definehead[myhead][subject]
+
+\setuphead[myhead][
+  style=\ParagraphHeading,
+  align=flushleft,
+  before={\blank[2mm]},
+  after={\blank[none]},
+	]
+
+\definehead[yourhead][subject]
+\setuphead[yourhead][
+  style=\tfx,
+  align=flushleft,
+  before={\blank[]},
+  after={\blank[2mm]},
+	]
+
+\setupitemize[each][packed][after={\blank[line]},]
+
+
+%%%%%%%%LAYOUT%%%%%%%%%%%%
+ \setuplayout
+    [
+      cutspace=10mm,
+      leftmargin=10mm,
+      leftmargindistance=1mm,
+      width=middle,
+      rightmargindistance=1mm,
+      rightmargin=10mm,
+      backspace=10mm,
+			bottomspace=1mm,
+      topspace=5mm,
+      header=10mm,
+      headerdistance=0mm,
+      height=middle,
+      footerdistance=0.2\lineheight,
+      footer=\lineheight,
+      bottomspace=1mm,
+    ]
+
+%%%%%%%%%PAGENUMBER%%%%%%%%%%%%%%%
+\setuppagenumbering[location=,]
+
+\definelayer
+  [mypnumber]
+  [width=\paperwidth,height=\paperheight,x=0mm,y=0mm]
+ 
+\startsetups make:headers  
+ \setlayer[mypnumber][x=16cm,y=23cm]
+  {\framed[width=1cm,height=1cm,background=color,backgroundcolor=lightgray]{\pagenumber}}
+\stopsetups
+
+%%%%%%%%%%INTERACTIONS%%%%%%%%%%%%
+\setupinteraction
+[state=start,
+color=green,
+style=bold]
+
+\useURL
+  [seefrom]
+  [http://source.contextgarden.net/tex/context/base/anch-pos.mkiv?search=from]
+  []
+  [source:from]
+
+\setupurl[color=red,style=bolditalic]
+%%%%%%%%%%INTERLINESPACing%%%%%%%%
+\setupinterlinespace[medium]
+%%%%%%%%%WTAERMARK%%%%%%%%%%%%%%%%
+
+\definelayer
+ [Watermark]
+ [repeat=yes,
+  width=\paperwidth,
+  height=\paperheight]
+
+\setlayerframed
+ [Watermark]
+ [x=14cm,y=24cm]
+ [frame=off,foregroundcolor=gray,width=3cm,height=1cm]
+ {\scale[sx=0.5]{@context_typeset}}
+ 
+%%%%%%%%%%%%%BACKGTOUND%%%%%%%%%%%
+\setupbackgrounds[page][setups=make:headers,background={mypnumber,mybg,
+Watermark}] %%means for whole of page
+%%%%%%%%%%%%%%TITLE BACKGROUND%%%%
+\definecolor[pinkor][h=FDE3D6]
+\definecolor[pinko][h=FFBE6F]
+
+\startreusableMPgraphic{beta}
+draw lmt_shade [
+path = fullsquare xscaled OverlayWidth yscaled OverlayHeight,
+direction = "center",
+alternative = "linear",
+colors = { "pinkor", "pinko" },
+]
+\stopreusableMPgraphic
+
+\defineoverlay	[beta] [\reuseMPgraphic{beta}]
+%%%%%%%%%%%%Itemize symbole%%%%%%
+\definesymbol[man][🍅]
+%%%%%%%%%%%%%%%%%%%%%%%%s
+\starttext
+
+\startstandardmakeup
+\midaligned{
+	\framed[frame=off,width=220mm,height=5.5cm,background=beta]{
+		{\tfd \bf \spaceskip .4em \kerncharacters[0.25]{
+			😁	simple green 	😁}
+		}
+	}
+}
+\stopstandardmakeup
+%\completecontent
+ 
+hello 😁😁😁😁🍅😁😁😁🖐🏾
+\startchapter[title=sample]
+	\startsection[title=saample]
+		there is lot of works that you can do for example:
+		
+		\startitemize[columns,three]
+			\dorecurse{6}{
+				\item searching
+				\item playing
+				\item googling}
+		\stopitemize
+		
+		\startmixedcolumns[n=2,align=tolerant]
+
+			\dorecurse{4}{
+			\myhead{hello lssie kfio}
+			\input{ward}}
+		\stopmixedcolumns
+		
+			\startsection[title=another sample]
+			\input{knuth}
+			
+			\bTABLE
+			\dorecurse{5}{
+			\bTR
+			\dorecurse{5}{\bTC hko \eTC}
+			\eTR}
+			\eTABLE
+			
+			\input{zapf}
+			\stopsection
+			
+			\startsection[title=ko oks]
+		  \input{knuth}\input{ward}
+		  when it was so foog kls \footnote{\em hel oka}
+			the red brown fox jumps over \from[seefrom] the lazy dog
+			\dorecurse{2}{
+			\startsubsection[title=ohoy]
+			\input{zapf}
+			\stopsubsection}
+			\stopsection
+			
+			\startsection[title=randomtest]
+			\setupitemize[1][symbol=man]
+				\startitemize
+				\item Hasselt was built on a riverdune.
+				\item Hasselt lies at the crossing of two rivers.
+				\stopitemize
+				\symbol[man]
+			\stopsection
+\stopchapter
+
+\startchapter[title=real texts]
+	
+	\startsection[title=template features]
+	this template has following features:
+	\stopsection
+	
+	\startsection[title=using emoji]
+		for using emoji you should use \type-{\MyEmojiFont your emojies}- command.
+	\stopsection
+
+	\startsection[title=using headings]
+	\stopsection
+	
+	\startsection[title=this template invoice]
+	number of heading style 4   price of each: 2 dollar
+	coverpage                   price: 1 dollar
+	toc supportin
+	index supporting         1 dollar
+	smooth style of link     1 dollar
+	fonts                    0 dollar
+	page number
+	enhancing line space
+	enhance kerning and tolerance
+	
+	its better to price it from time rather than individual items.
+	this manner of pricing is good for p2p invoices.
+	
+	
+	1. **Design services:** 👩‍🎨 Outline the design services provided, whether it's graphic design, web design, branding, etc.
+  
+2. **Consultation fees:** 💬 Include charges for any consultations or meetings held to discuss the project requirements.
+  
+3. **Hourly rate or project fee:** ⏱💰 Specify your rate per hour or a flat fee for the entire project.
+  
+4. **Revision fees:** 🔄 If there is a limit to the number of revisions included in your services, mention any additional revision charges.
+  
+5. **Licensing fees:** 📄 Specify the terms of use and any licensing fees associated with the design work.
+  
+6. **Expenses:** 🧾 Include any additional expenses incurred during the project, such as stock images, fonts, printing costs, etc.
+  
+7. **Deadline fees:** 🕰 If rush delivery or accelerated timelines are requested, mention any associated fees.
+  
+8. **Payment terms:** 💳 Clearly state your payment terms, including any deposit required upfront and the schedule for final payments.
+  
+9. **Discounts:** 💸 Specify any discounts offered for early payment or for referrals.
+  
+10. **Taxes:** 💲 Clearly outline any applicable taxes that need to be added to the total amount.
+
+its good to have telegram channel adress and information about how to buy this template in your template. it can be an offline advertisment for itself.
+	\stopsection
+	
+	\startsection[title=Cover Page]
+	this template has not automatically generated cover page with metapost but you can edit the inkscape svg that made for cover page with your desire text.
+	\stopsection
+\stopchapter
+
+\completeindex
+
+\stoptext

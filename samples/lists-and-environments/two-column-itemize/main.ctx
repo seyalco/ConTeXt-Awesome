@@ -1,0 +1,56 @@
+\setuppapersize[A7,landscape]
+\setuplayout
+    [
+      cutspace=2mm,
+      leftmargin=1mm,
+      leftmargindistance=1mm,
+      width=middle,
+      rightmargindistance=1mm,
+      rightmargin=1mm,
+      backspace=2mm,
+			bottomspace=2mm,
+      topspace=2mm,
+      header=4mm,
+      headerdistance=0mm,
+      height=middle,
+      bottomspace=2mm,
+      footer=4mm,
+      footerdistance=0mm,
+    ]
+
+%\definesymbol[]
+\defineitemgroup[itemizeone]
+\setupitemgroup[itemizeone][columns,two]
+\setupitemgroup[itemizeone][color=blue,inbetween={\blank[2mm]}]
+
+\starttext
+
+hello
+
+\startitemizeone
+\item apple
+\item banana
+\item peach
+\item orange
+\item grapes
+\item lime
+\item plum
+\item kiwi
+\item mango
+\item pear
+\item papaya
+\item strawberry
+\stopitemizeone
+
+
+\stoptext
+
+
+
+1. start an itemize
+
+2. define your own item group
+3. add some real text
+4. design some general aspect with inkscape
+5. use proper fonts for itemize
+6. use proper symbols(with svg definign not font) for itemize 

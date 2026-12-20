@@ -1,0 +1,21 @@
+\usepath[{./Setups/}]
+\input{SearchPaths.ctx}
+
+%%% Theme %%%
+\input{Theme.ctx}
+
+%%% Sources %%%
+\input{Fonts.ctx}
+\input{SymbolMap.ctx}
+%%% End of Sources %%%
+
+%%% Setups %%%
+\input{Setups.ctx}
+\input{MasterLayout.ctx}
+\input{To-Language.ctx}
+%%% End of Setups %%%
+
+\starttext
+\input{TitlePage.ctx}
+\input{section1.ctx}
+\stoptext

@@ -1,0 +1,58 @@
+% -*- coding: utf-8 -*-
+% Portable Fonts Loader for ConTeXt-Awesome
+% Automatically locates the repository root (marked by build.py) and adds all
+% subdirectories under shared/fonts/ to OSFONTDIR so samples compile cleanly
+% on Linux, macOS, Windows, and CI without system-wide font installation.
+
+\startluacode
+local lfs = require("lfs")
+local sep = package.config:sub(1, 1) == "\\" and ";" or ":"
+
+local function find_project_root(start_dir)
+    local current = start_dir:gsub("\\", "/")
+    while true do
+        if lfs.attributes(current .. "/build.py", "mode") == "file" then
+            return current
+        end
+        local parent = current:match("(.+)/[^/]+$")
+        if not parent or parent == current then
+            return nil
+        end
+        current = parent
+    end
+end
+
+local project_dir = find_project_root(lfs.currentdir())
+if not project_dir then
+    texio.write_nl("term", "[ConTeXt-Awesome] Could not locate repository root (build.py)")
+    return
+end
+
+local font_paths = {}
+local function collect_subdirs(dir)
+    if lfs.attributes(dir, "mode") == "directory" then
+        table.insert(font_paths, dir)
+        for entry in lfs.dir(dir) do
+            if entry ~= "." and entry ~= ".." then
+                local full = dir .. "/" .. entry
+                if lfs.attributes(full, "mode") == "directory" then
+                    collect_subdirs(full)
+                end
+            end
+        end
+    end
+end
+
+collect_subdirs(project_dir .. "/shared/fonts")
+
+local existing = os.getenv("OSFONTDIR") or ""
+local joined = table.concat(font_paths, sep)
+if existing ~= "" then
+    joined = joined .. sep .. existing
+end
+os.setenv("OSFONTDIR", joined)
+
+if resolvers and resolvers.resetfonts then
+    resolvers.resetfonts()
+end
+\stopluacode

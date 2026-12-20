@@ -1,0 +1,36 @@
+% Colorizing Arabic/Persian Diacritics Using ConTeXt Lua Font Goodies (.lfg)
+\input{../../../shared/SearchPaths.ctx}
+\input{FontsLoader.ctx}
+
+\definefontfeature[arabic-colored][arabic][
+  goodies=amiri,
+  colorscheme=arabdia,
+]
+
+\setupcolors[state=start]
+\definepalet[arabdia][
+  1=darkred,
+  2=darkblue,
+  3=darkgreen,
+]
+
+\setuppapersize[A5]
+\definefont[ArabicMain][file:m-Parastoo-VariableFont_wght.ttf*arabic-colored at 16pt]
+\definefont[LatinNote][file:m-AlanSans-VariableFont_wght.ttf*default at 10pt]
+
+\starttext
+{\LatinNote\bf Lua Font Goodies (.lfg) — Colorizing Arabic/Persian Vowel Marks}
+
+\blank[medium]
+{\LatinNote Each diacritic category in \type{amiri.lfg} (\type{fatha/fathatan}, \type{damma/dammatan}, \type{kasra/kasratan}) maps to an independent color palette entry in ConTeXt LMTX:}
+
+\blank[big]
+\startalignment[right]
+\righttoleft
+{\ArabicMain \setfontcolorscheme[1]
+بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ \par
+\blank[small]
+كِتَابٌ مُبِينٌ — عِلْمٌ نَافِعٌ — قَلَمٌ جَمِيلٌ
+}
+\stopalignment
+\stoptext

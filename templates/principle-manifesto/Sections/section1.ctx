@@ -1,0 +1,28 @@
+\startBodyChapter[title={Simplicity and Focus for Creators},
+marking={Simplicity \& Focus}]
+
+\startBodySection[title={🕊 Web Independence}]
+
+Creating quality web content means managing hosting, domains, CMS platforms, security updates, and ongoing maintenance. It's a commitment that demands time, money, and technical knowledge that doesn't stop after launch.
+
+A well-designed PDF is different. You create it once, and it's done. No servers to maintain, no updates to install, no security patches to worry about. Share it via email, cloud storage, or social media---it works everywhere, immediately.
+
+{\bf The trade-off is clear:} invest your energy in creating valuable content, or in maintaining the infrastructure to deliver it.  
+
+This is especially true when you use the right tools. A PDF built with a solid foundation isn't just visually appealing---it's maintainable and updateable for years to come.
+
+\stopBodySection
+
+\column
+
+\startBodySection[title={🎨 Complete Creative Control}]
+
+Websites typically follow templates. Every page shares the same structure, fonts, and layout to maintain brand consistency. That's good for cohesion, but limiting for individual pieces.
+
+Each PDF is its own canvas. You can design a completely unique visual experience---custom fonts, colors, layouts, imagery---tailored to that specific content. One document can feel like a magazine spread, another like a formal report, a third like an illustrated guide.
+
+{\bf The web excels at consistency; PDF offers creative independence.}
+
+\stopBodySection
+
+\stopBodyChapter

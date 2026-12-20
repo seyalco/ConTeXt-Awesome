@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "design-log/**"
+
+permissions:
+  contents: read
+
+jobs:
+  verify-and-compile:
+    name: Verify Catalog, ALP Ledgers & Compile All 21 Samples
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run repository verification & unit tests
+        run: |
+          python3 build.py --verify
+          python3 -m unittest discover -s tests -v
+
+      - name: Install poppler-utils for PDF verification
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils
+
+      - name: Cache ConTeXt LMTX installation
+        id: cache-lmtx
+        uses: actions/cache@v4
+        with:
+          path: ~/context-lmtx
+          key: context-lmtx-linux-64-v1
+
+      - name: Install ConTeXt LMTX (when cache misses)
+        if: steps.cache-lmtx.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p ~/context-lmtx
+          cd ~/context-lmtx
+          curl -fsSL https://lmtx.pragma-ade.com/install-lmtx/context-linux-64.zip -o context-linux-64.zip
+          unzip -q -o context-linux-64.zip
+          rm -f context-linux-64.zip
+          sh ./install.sh
+
+      - name: Compile all samples and templates
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/context-lmtx/tex/texmf-linux-64/bin:$PATH"
+          python3 build.py --all --thumbnails --jobs 4
+          ls -lh outputs/*.pdf

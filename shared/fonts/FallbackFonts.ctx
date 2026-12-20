@@ -1,0 +1,18 @@
+% Color Emoji Fallback Setup (Twemoji Mozilla COLR/CPAL)
+% Reusable across English LTR, Persian RTL, and bilingual templates.
+
+\definefontfeature [EmojiUse] [default]
+  [
+    ccmp=yes,
+    colr=yes,
+    svg=yes,
+    script=auto,
+    sbix=yes,
+  ]
+
+\startsetups [fallbackfonts]
+  \definefontfallback [myfallback]
+    [file:Twemoji.Mozilla.ttf*EmojiUse]
+    [0x2000-0x2BFF, 0x2600-0x27BF, 0x1F000-0x1FAFF, 0xFE00-0xFE0F]
+    [force=no, check=no, rscale=0.85]
+\stopsetups

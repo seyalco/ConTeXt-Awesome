@@ -1,0 +1,25 @@
+\usepath[{./Setups/}]
+\input{SearchPaths.ctx}
+
+%%% Theme %%%
+\input{Theme.ctx}
+
+%%% Sources %%%
+\input{Fonts.ctx}
+\input{SymbolMap.ctx}
+%%% End of Sources %%%
+
+%%% Setups %%%
+\input{Setups.ctx}
+\input{MasterLayout.ctx}
+\input{To-Language.ctx}
+%%% End of Setups %%%
+
+\starttext
+\input{1_Preamble.ctx}
+\input{2_MetaMask_Setup.ctx}
+\input{3_Wallet_Address.ctx}
+\input{4_Funding.ctx}
+\input{5_Payment.ctx}
+\input{6_FAQ.ctx}
+\stoptext

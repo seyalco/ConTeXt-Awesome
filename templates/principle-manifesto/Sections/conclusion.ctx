@@ -1,0 +1,155 @@
+\startIntroChapter[title={\bf Conclusion}, marking={\it Conclusion}]
+
+\blank[4*big]
+\startIntroSection[title={Two Mediums, Two Missions}]
+\blank[2*big]
+\startframedtext[
+  width=.85\textwidth,
+  frame=off,
+]
+PDF isn't competing with the web—they serve different purposes effectively.
+\stopframedtext
+
+\blank[2*big]
+
+\startframedtext[
+  width=.8\textwidth,
+  frame=off,
+  leftoffset=1.5em
+]
+\startitemize[packed]
+\item
+  {\bf For creators:} A straightforward way to package specialized knowledge without 
+  infrastructure overhead.
+\item
+  {\bf For readers:} A focused, reliable, portable experience without distractions.
+\stopitemize
+\stopframedtext
+
+\blank[2*big]
+
+
+  \startframedtext[
+    width=.85\textwidth,
+    frame=off,
+  ]
+  {\bf Choose based on your goals:}
+  
+  \blank[small]
+  
+  \startitemize[n, joinedup]
+  \item News, updates, and short-form content? The web is excellent.
+  \item Deep educational content, reference materials, or professional documents? 
+        PDF often serves you better.
+  \stopitemize
+  
+  \blank[small]
+  
+  The format lets you create something that feels substantial, that people keep, 
+  that represents your work well.
+  \stopframedtext
+\stopIntroSection
+
+\startIntroSection[title={A Technical Note: The Power Behind the Simplicity}]
+
+\blank[3*big]
+
+\startframedtext[
+  width=.85\textwidth,
+  frame=off,
+  style=italic,
+  align=middle
+]
+The common concern: what if we need to edit something in a PDF?
+
+\blank[medium]
+
+On the web, changes are easy. In static files, even minor edits can seem costly.
+
+\blank[medium]
+
+{\rm But there's another approach.}
+\stopframedtext
+
+\blank[2*big]
+
+\startframedtext[
+  width=.88\textwidth,
+  frame=off,
+  background=color,
+  backgroundcolor=gray:3,
+  leftoffset=1.25em,
+  rightoffset=1.25em,
+  topoffset=1em,
+  bottomoffset=1em
+]
+Behind our documents runs {\bf ConTeXt-LMTX}—an advanced typesetting system from 
+the TeX family, designed precisely for this challenge.
+
+\blank[medium]
+
+It's not just a formatting tool, but an {\em intelligent content organizer} that bridges 
+PDF's robustness with web-like flexibility.
+\stopframedtext
+
+\blank[2*big]
+
+
+  \startframedtext[
+    width=.82\textwidth,
+    frame=off,
+    leftoffset=1em
+  ]
+  {\bf The benefits:}
+  
+  \blank[small]
+  
+  \startitemize[packed, joinedup]
+  \item {\bf Free and open-source}
+  \item {\bf Lightweight:} runs smoothly even on older systems (\lettertilde{}400MB footprint)
+  \item {\bf Smart automation:} change a sentence, rearrange chapters, or modify the entire 
+        style—page numbers, table of contents, and cross-references update automatically 
+        and accurately
+  \stopitemize
+  \stopframedtext
+
+
+\blank[2*big]
+
+\startframedtext[width=.85\textwidth,frame=off]
+The result? A document that remains {\em alive} through revisions, always ready for release, 
+always coherent and flawless.
+\stopframedtext
+
+\page
+
+\null\vfill
+
+\midaligned{%
+  \startframedtext[
+    width=.75\textwidth, location=middle,
+    frame=on,
+    framecolor=ancientgreen,
+    rulethickness=1pt,
+    leftoffset=1em,
+    rightoffset=1em,
+    topoffset=.75em,
+    bottomoffset=.75em,
+    align=middle, 
+  ]
+  {\bf Behind each PDF isn't just content—it's precision engineering.}
+  
+  \blank[small]
+  
+  {\it The reason every document we create isn't just a file, but a complete, maintainable work.}
+  \stopframedtext
+}
+
+\vfill\null
+
+\page
+
+
+\stopIntroSection
+
+\stopIntroChapter

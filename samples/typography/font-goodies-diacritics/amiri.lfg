@@ -1,0 +1,21 @@
+-- save as 'amiri.lfg'
+return {
+    name = "Amiri",
+    version = "1.00",
+    comment = "Goodies that complement the Amiri font.",
+    author = "Khaled Hosny",
+    colorschemes = {
+        arabdia = {
+            [1] = { -- category 1
+                0x064E, 0x064B,
+            },
+            [2] = { -- category 2
+                0x064F, 0x064C,
+            },
+            [3] = { -- category 3, etc.
+                0x0650, 0x064D,
+            }, 
+        }
+    }
+}
+

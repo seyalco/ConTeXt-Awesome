@@ -1,0 +1,371 @@
+{
+  "schema_version": 1,
+  "repository": "seyalco/ConTeXt-Awesome",
+  "tested_context_version": "2026.07.29",
+  "entries": [
+    {
+      "id": "farnam-editorial",
+      "title": "Farnam Editorial Essay & AI QR Code Template",
+      "category": "templates",
+      "path": "templates/farnam-editorial",
+      "entrypoint": "main.ctx",
+      "language": "en",
+      "direction": "ltr",
+      "flagship": true,
+      "techniques": [
+        "ai-qr-code",
+        "lua-variable-font-matrix",
+        "color-emoji",
+        "font-goodies-lfg",
+        "png-pattern-background",
+        "layer-cover-page",
+        "lmt-shade-gradient",
+        "multipage-callout"
+      ],
+      "summary": "Full editorial essay template featuring an AI-generated stylized QR code CTA, Lua-generated 48-slot variable font weight/size matrix, color emoji fallback, .lfg baseline goodies, creamy tiled backgrounds, and gradient layer cover page."
+    },
+    {
+      "id": "principle-manifesto",
+      "title": "Principle Long-Form Manifesto & Emoji Template",
+      "category": "templates",
+      "path": "templates/principle-manifesto",
+      "entrypoint": "main.ctx",
+      "language": "en",
+      "direction": "ltr",
+      "flagship": true,
+      "techniques": [
+        "color-emoji",
+        "svg-symbol-map",
+        "paper-texture-background",
+        "variable-serif",
+        "modular-sections",
+        "theme-colors",
+        "double-sided-layout"
+      ],
+      "summary": "Multi-chapter editorial manifesto demonstrating variable serif typography (Lora) paired with Twemoji color emoji fallback, full-page textured paper background overlays, modular sections, and centralized theme colors."
+    },
+    {
+      "id": "payment-guide",
+      "title": "Step-by-Step Instructional Handbook (Blueprint Template)",
+      "category": "templates",
+      "path": "templates/payment-guide",
+      "entrypoint": "main.ctx",
+      "language": "en",
+      "direction": "ltr",
+      "flagship": true,
+      "techniques": [
+        "blueprint-yaml",
+        "color-emoji",
+        "modular-sections",
+        "pt-sans-typescript",
+        "theme-colors",
+        "instructional-handbook"
+      ],
+      "summary": "Structured 6-section onboarding handbook accompanied by a machine-readable blueprint.yaml descriptor, PT Sans + Twemoji emoji fallback, and clean separation of setups, theme, and content."
+    },
+    {
+      "id": "per-page-typography",
+      "title": "Dynamic Per-Page & Multi-Paragraph Styling with MetaPost",
+      "category": "typography",
+      "path": "samples/typography/per-page-typography",
+      "entrypoint": "main.ctx",
+      "language": "en",
+      "direction": "ltr",
+      "flagship": true,
+      "techniques": [
+        "per-page-layout",
+        "multikind-paragraphs",
+        "textbackground",
+        "metapost-multipars",
+        "page-break-styling"
+      ],
+      "summary": "Uses MetaPost multipars and multikind[i] (single, first, middle, last) inside a textbackground to apply distinct geometric frames, corner radii, and color treatments automatically across page breaks."
+    },
+    {
+      "id": "inline-footnotes",
+      "title": "Custom Inline Footnotes with Baseline Offset",
+      "category": "typography",
+      "path": "samples/typography/inline-footnotes",
+      "entrypoint": "main.ctx",
+      "language": "en",
+      "direction": "ltr",
+      "flagship": false,
+      "techniques": [
+        "inline-footnotes",
+        "custom-note-type",
+        "baseline-offset",
+        "interactive-links"
+      ],
+      "summary": "Defines an interactive custom note type (Mynote) rendered inline (location=text) with vertical baseline correction via \\offset[y=-0.2ex] across serif, sans, and monospace styles, collected via \\placenotes."
+    },
+    {
+      "id": "font-goodies-diacritics",
+      "title": "Colorizing Arabic/Persian Diacritics with Lua Font Goodies (.lfg)",
+      "category": "typography",
+      "path": "samples/typography/font-goodies-diacritics",
+      "entrypoint": "main.ctx",
+      "language": "bilingual",
+      "direction": "rtl",
+      "flagship": true,
+      "techniques": [
+        "font-goodies-lfg",
+        "rtl-arabic-persian",
+        "colored-diacritics",
+        "colorschemes"
+      ],
+      "summary": "Demonstrates a ConTeXt Lua font goodies file (amiri.lfg) mapping Arabic/Persian vowel marks (fatha, damma, kasra) to independent color palette entries in RTL text."
+    },
+    {
+      "id": "handwritten-note",
+      "title": "Custom Typescript with Full Arabic/OpenType Shaping Features",
+      "category": "typography",
+      "path": "samples/typography/handwritten-note",
+      "entrypoint": "main.ctx",
+      "language": "en",
+      "direction": "ltr",
+      "flagship": false,
+      "techniques": [
+        "custom-typescript",
+        "opentype-shaping",
+        "node-mode-features"
+      ],
+      "summary": "Minimal personal-note typescript showing explicit OpenType node-mode shaping features (init, medi, fina, isol, liga, mark, mkmk, kern, curs) ready to swap in any handwritten or literary TTF."
+    },
+    {
+      "id": "multipage-funny-frame",
+      "title": "Multi-Page Breaking MetaPost Callout Frame",
+      "category": "graphics-and-frames",
+      "path": "samples/graphics-and-frames/multipage-funny-frame",
+      "entrypoint": "main.ctx",
+      "language": "en",
+      "direction": "ltr",
+      "flagship": true,
+      "techniques": [
+        "multipage-callout",
+        "metapost-borders",
+        "table-overlay",
+        "textbackground",
+        "custom-environment"
+      ],
+      "summary": "Stitches a MetaPost-accented heading TABLE seamlessly to a multi-page textbackground whose left, right, and bottom borders continue cleanly across page breaks."
+    },
+    {
+      "id": "metapost-wave",
+      "title": "Parametric MetaPost Bézier Wave Divider",
+      "category": "graphics-and-frames",
+      "path": "samples/graphics-and-frames/metapost-wave",
+      "entrypoint": "main.ctx",
+      "language": "en",
+      "direction": "ltr",
+      "flagship": false,
+      "techniques": [
+        "metapost-curves",
+        "bezier-controls",
+        "decorative-dividers"
+      ],
+      "summary": "Compact MetaPost loop generating smooth repeating cubic Bézier wave dividers using explicit control points and horizontal shifts."
+    },
+    {
+      "id": "metapost-graphics",
+      "title": "Foundational MetaPost Vector Geometry & Radial Loops",
+      "category": "graphics-and-frames",
+      "path": "samples/graphics-and-frames/metapost-graphics",
+      "entrypoint": "main.ctx",
+      "language": "en",
+      "direction": "ltr",
+      "flagship": false,
+      "techniques": [
+        "metapost-geometry",
+        "radial-loops",
+        "variable-pen-size"
+      ],
+      "summary": "Starter MetaPost geometry reference showing coordinate pairs, multi-weight pencircle strokes, and rotational for-loops embedded directly in ConTeXt."
+    },
+    {
+      "id": "ornaments",
+      "title": "Stepped Geometric Corner Frame in MetaPost",
+      "category": "graphics-and-frames",
+      "path": "samples/graphics-and-frames/ornaments",
+      "entrypoint": "main.ctx",
+      "language": "en",
+      "direction": "ltr",
+      "flagship": false,
+      "techniques": [
+        "metapost-paths",
+        "geometric-ornaments",
+        "custom-frames"
+      ],
+      "summary": "Builds a notched/stepped decorative frame by composing independent LeftFrame, TopFrame, RightFrame, and BottomFrame MetaPost paths into a closed cycle."
+    },
+    {
+      "id": "pattern-framed",
+      "title": "Pattern-Filled MetaPost Frame with LMTX SVG Emoji Border",
+      "category": "graphics-and-frames",
+      "path": "samples/graphics-and-frames/pattern-framed",
+      "entrypoint": "main.ctx",
+      "language": "en",
+      "direction": "ltr",
+      "flagship": true,
+      "techniques": [
+        "lmt-svg",
+        "withpattern",
+        "svg-decorations",
+        "metapost-frames"
+      ],
+      "summary": "Combines a tiled pattern-filled MetaPost rectangle (withpattern) with LMTX native lmt_svg vector emoji icons distributed parametrically along all four edges."
+    },
+    {
+      "id": "png-pattern-background",
+      "title": "Repeating PNG Texture Backgrounds Inside Framed Text Boxes",
+      "category": "graphics-and-frames",
+      "path": "samples/graphics-and-frames/png-pattern-background",
+      "entrypoint": "main.ctx",
+      "language": "en",
+      "direction": "ltr",
+      "flagship": false,
+      "techniques": [
+        "png-pattern-background",
+        "withpattern",
+        "framedtext-variants",
+        "overlays"
+      ],
+      "summary": "Tiles a seamless PNG paper texture across any OverlayBox using MetaPost withpattern, demonstrated across borderless, bordered, and rounded-corner framedtext variants."
+    },
+    {
+      "id": "kerned-icon-itemize",
+      "title": "Custom Vector SVG Icon Bullets with Optical Baseline Kerning",
+      "category": "lists-and-environments",
+      "path": "samples/lists-and-environments/kerned-icon-itemize",
+      "entrypoint": "main.ctx",
+      "language": "en",
+      "direction": "ltr",
+      "flagship": true,
+      "techniques": [
+        "custom-itemize",
+        "svg-symbols",
+        "baseline-kerning",
+        "glyph-scaling",
+        "two-column-lists"
+      ],
+      "summary": "Defines scalable SVG symbols as custom itemize bullets with manual optical baseline alignment (\\lower 0.2ex), \\glyphxscale/\\glyphyscale adjustments, and strut/glyph inspection aids."
+    },
+    {
+      "id": "two-column-itemize",
+      "title": "Compact A7 Landscape Card with Two-Column Item Group",
+      "category": "lists-and-environments",
+      "path": "samples/lists-and-environments/two-column-itemize",
+      "entrypoint": "main.ctx",
+      "language": "en",
+      "direction": "ltr",
+      "flagship": false,
+      "techniques": [
+        "custom-itemize",
+        "two-column-lists",
+        "a7-landscape-card"
+      ],
+      "summary": "Minimal pocket-card A7 landscape page geometry paired with a custom colored two-column item group."
+    },
+    {
+      "id": "student-registration-form",
+      "title": "Interactive Fillable PDF Student Registration Form (AcroForm)",
+      "category": "documents-and-forms",
+      "path": "samples/documents-and-forms/student-registration-form",
+      "entrypoint": "main.ctx",
+      "language": "en",
+      "direction": "ltr",
+      "flagship": true,
+      "techniques": [
+        "interactive-pdf-forms",
+        "acroform-fields",
+        "natural-tables",
+        "printable-checkboxes"
+      ],
+      "summary": "Builds a printable, interactive AcroForm PDF registration sheet with styled text fields, right-aligned numeric score boxes, and checkboxes organized in natural TABLE grids."
+    },
+    {
+      "id": "bullet-journal-interactive",
+      "title": "Interactive PDF Habit Tracker & Bullet Journal",
+      "category": "documents-and-forms",
+      "path": "samples/documents-and-forms/bullet-journal-interactive",
+      "entrypoint": "main.ctx",
+      "language": "en",
+      "direction": "ltr",
+      "flagship": true,
+      "techniques": [
+        "interactive-pdf-forms",
+        "bullet-journal",
+        "color-emoji",
+        "framed-cards",
+        "planner-layout"
+      ],
+      "summary": "Interactive habit-tracking planner sheet combining clickable PDF form fields, color emoji headings (Twemoji), cream framed cards, and structured daily habit tables."
+    },
+    {
+      "id": "biology-exam",
+      "title": "Multi-Column Exam Paper with Dual MetaPost Footer Rules",
+      "category": "documents-and-forms",
+      "path": "samples/documents-and-forms/biology-exam",
+      "entrypoint": "main.ctx",
+      "language": "en",
+      "direction": "ltr",
+      "flagship": false,
+      "techniques": [
+        "exam-layout",
+        "nested-itemgroups",
+        "two-column-choices",
+        "metapost-footer-rules"
+      ],
+      "summary": "School examination paper using nested Question itemgroups (numbered stems + two-column lettered choices) and dual red/blue MetaPost overlays anchored to the footer."
+    },
+    {
+      "id": "english-exam",
+      "title": "True/False Exam Layout with Right-Aligned Inline Choice Macro",
+      "category": "documents-and-forms",
+      "path": "samples/documents-and-forms/english-exam",
+      "entrypoint": "main.ctx",
+      "language": "en",
+      "direction": "ltr",
+      "flagship": false,
+      "techniques": [
+        "exam-layout",
+        "inline-choice-macro",
+        "custom-itemize"
+      ],
+      "summary": "Compact English listening/reading quiz showing a reusable \\tfchoice right-aligned True/False macro paired with a custom-colored item group."
+    },
+    {
+      "id": "legrand-orange-book",
+      "title": "Legrand Orange Book Cover Adaptation in ConTeXt LMTX",
+      "category": "documents-and-forms",
+      "path": "samples/documents-and-forms/legrand-orange-book",
+      "entrypoint": "main.ctx",
+      "language": "en",
+      "direction": "ltr",
+      "flagship": true,
+      "techniques": [
+        "book-cover",
+        "lmt-shade-gradient",
+        "letterspacing",
+        "tex-gyre-adventor"
+      ],
+      "summary": "ConTeXt LMTX adaptation of the iconic Legrand Orange Book cover using TeX Gyre Adventor, wide character tracking (\\kerncharacters), and a reusable lmt_shade linear orange gradient banner."
+    },
+    {
+      "id": "simplegreen-ebook",
+      "title": "Screen-First B5 E-Book with Color Emoji & Custom Heads",
+      "category": "documents-and-forms",
+      "path": "samples/documents-and-forms/simplegreen-ebook",
+      "entrypoint": "main.ctx",
+      "language": "en",
+      "direction": "ltr",
+      "flagship": false,
+      "techniques": [
+        "ebook-b5-layout",
+        "color-emoji",
+        "pt-sans-typescript",
+        "custom-headings"
+      ],
+      "summary": "Refined B5 screen-first e-book template combining PT Sans body text, Twemoji color emoji fallback, custom display heads (\\definehead), and clean editorial spacing."
+    }
+  ]
+}

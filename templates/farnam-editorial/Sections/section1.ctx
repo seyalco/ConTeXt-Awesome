@@ -1,0 +1,136 @@
+\startchapter[title={🌐 Core Principles}]
+
+\startsection[title={🧭 Introduction}]
+
+While most of us make decisions daily, few of us have a useful framework for thinking that protects us when making those decisions.
+
+This article explores Charlie Munger's two-step process for making effective decisions and reducing human misjudgment.
+
+In his speech, {\sb \quotation{A Lesson on Elementary Worldly Wisdom}}, Charlie Munger offers a simple two-step filter for making effective decisions:
+
+\startPatternFrameBordered
+Personally, I've gotten so that I now use a kind of {\bf two-track analysis}:
+
+\godown[1cm]
+
+{\bf 🧮 Track 1: Rationality}
+
+The way you'd work out a bridge problem: by evaluating the real interests, the real probabilities, and so forth. This means asking: what are the factors that really govern the interests involved, rationally considered?
+
+\blank[small]
+
+{\bf 🧠 Track 2: Psychological Awareness}
+
+Evaluating the subconscious influences where the brain automatically does these things. These mental shortcuts are, by and large, useful, but they often misfunction and lead to wrong conclusions.
+\stopPatternFrameBordered
+
+Let’s take a closer look.
+
+\stopchapter
+
+\startchapter[title={🔍 Dual Approach Explanation:}]
+
+Here are further explains about dual approach:
+
+\startsection[title={⚙ Identify the Forces at Play}]
+
+The key to the first step is \space \key{knowing what you know and what you don't know}. 
+You must have a clear understanding of your
+\goto{Circle of Competence}[url(https://fs.blog/2013/12/circle-of-competence/)]
+{\em Recognizing the limits of your knowledge is just as crucial as being aware 
+of what you know.}
+
+\startKeyNote{ What if a decision falls outside your Circle of Competence?}
+
+Even then, you might still have to make it — but your approach must change. 
+A powerful tool in such situations is
+\goto{inversion}[url(https://fs.blog/2013/10/inversion/)]:
+thinking about the problem backward or focusing on avoiding what you {\em don't} want.
+
+\stopKeyNote
+
+\startKeyNote{Identifying the Key Variables:}
+
+While millions of factors can influence a decision, only a {\bf few key variables} 
+carry the most weight. If you're operating within your Circle of Competence, 
+identifying these forces should be relatively straightforward.
+
+\stopKeyNote
+
+
+{\note There is no magic formula!}
+
+\startPatternFrameBordered
+\scale[height=1.7ex]{\advice To make consistently good decisions, you must:}
+\startitemize[3][width=0.8em,inbetween={\godown[-4pt]},margin=1em,before={\godown[-1mm]}]
+\item {\bf  Develop deep fluency} in the area where you're making decisions.
+\item {\bf  Pull in the \quotation{big ideas}} from multiple disciplines to 
+ensure you're exercising good judgment.
+\stopitemize
+\stopPatternFrameBordered
+
+
+\stopsection
+
+\startsection[title={🪞 Evaluate the Psychological Factors}]
+
+There are many causes of human misjudgment, such as {\key overconfidence}. These are the subtle ways your mind might be leading you astray at a {\key subconscious level}. Your subconscious mind is {\key far more powerful} than your conscious mind, yet we rarely pay attention to how we might be tricking ourselves.
+
+\startPatternFrameBordered
+{\advice Here are a few examples of how we can be misled by our own psychology:}
+\startitemize[3][width=0.8em,inbetween={\godown[-4pt]},margin=1em,before={\godown[-1mm]}]
+
+\item {\concept Small Sample Size Fallacy:} Making decisions based on a small, unrepresentative sample and extrapolating the results to a larger population.  
+\item {\concept Commitment & Consistency Bias:} Remaining committed to something simply because you've stated it in the past.  
+\item {\concept Authority Bias:} Over-relying on an authority figure's opinion.  
+\item {\concept Social Proof (Bandwagon Effect):} Defaulting to what everyone else is doing.
+
+\stopitemize
+\stopPatternFrameBordered
+
+Usually, when we experience {\bf extreme success or failure}, it is the result of {\em a few factors all working in the same direction}. The same principle applies to psychology.
+
+{\note ⚠ The more cognitive biases working against you, the more likely you are to make an ill-informed decision.}
+
+\stopsection
+
+\stopchapter
+\page
+
+
+\setupTABLE[frame=off]
+
+\advice{\bfb Your Journey to Better Thinking Has Just Begun!}
+
+\blank[big]
+
+\bTABLE
+\bTR
+  \bTD[width=0.68\textwidth, align={hyphenated,tolerant}]   
+    
+    In this article, we journeyed together into the mind of Charlie Munger 
+    and uncovered his {\bf two-step strategy} for decision-making. You are now 
+    equipped with a powerful mental tool.
+    
+    \blank[small]
+    
+    But learning never stops. Your mind is thirsty for more knowledge.
+    
+    \blank[medium]
+    
+    {\bf 🧠 Ready to dive deeper?}
+    
+    \blank[small]
+
+    Our website, \goto{{\bf fs.blog}}[url(https://fs.blog/)], is home to {\bf hundreds of articles} for building a clearer mind and a better life. Scan the code below to unlock a world of knowledge.
+    \eTD
+      \setupcaption[figure][inbetween={\vskip-5pt}]
+  \bTD[width=0.42\textwidth, align={flushright,lohi}]
+  \placefigure
+    [nonumber]
+    [fig:stepgable]
+    {\tfx Scan to visit fs.blog}
+    {\externalfigure[ai-qr-fsblog.png][width=3.5cm]}
+  \eTD
+\eTR
+\eTABLE

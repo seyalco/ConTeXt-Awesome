@@ -1,0 +1,12 @@
+# Asset Ledger Protocol (git-alp) v1
+TARGET_RAW_PATH: templates/principle-manifesto/assets/paper-texture.png
+TARGET_EXPORT_PATH: templates/principle-manifesto/assets/paper-texture.png
+LAST_APPROVER: @seyalco
+
+[VERSION: 1]
+DATE: 2026-12-20
+AUTHOR: @seyalco
+NOTE: Initial deduplicated import into ConTeXt-Awesome
+EXPORT_SHA256: ec783c7b71a62a4fa92c685307d637c8553900850395075ab403a50acbdafaa9
+RAW_LINK: release://v1.0.0/assets/templates/principle-manifesto/assets/paper-texture.png
+EXPORT_LINK: release://v1.0.0/assets/templates/principle-manifesto/assets/paper-texture.png

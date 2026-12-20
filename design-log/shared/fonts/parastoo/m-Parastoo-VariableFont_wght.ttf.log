@@ -1,0 +1,12 @@
+# Asset Ledger Protocol (git-alp) v1
+TARGET_RAW_PATH: shared/fonts/parastoo/m-Parastoo-VariableFont_wght.ttf
+TARGET_EXPORT_PATH: shared/fonts/parastoo/m-Parastoo-VariableFont_wght.ttf
+LAST_APPROVER: @seyalco
+
+[VERSION: 1]
+DATE: 2026-12-20
+AUTHOR: @seyalco
+NOTE: Initial deduplicated import into ConTeXt-Awesome
+EXPORT_SHA256: 467cfed06edd69bfd64abb1a5d0a686bec9fd16c7b32228635a46c6841ed0361
+RAW_LINK: release://v1.0.0/assets/shared/fonts/parastoo/m-Parastoo-VariableFont_wght.ttf
+EXPORT_LINK: release://v1.0.0/assets/shared/fonts/parastoo/m-Parastoo-VariableFont_wght.ttf

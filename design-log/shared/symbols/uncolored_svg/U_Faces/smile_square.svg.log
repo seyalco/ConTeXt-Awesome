@@ -1,0 +1,12 @@
+# Asset Ledger Protocol (git-alp) v1
+TARGET_RAW_PATH: shared/symbols/uncolored_svg/U_Faces/smile_square.svg
+TARGET_EXPORT_PATH: shared/symbols/uncolored_svg/U_Faces/smile_square.svg
+LAST_APPROVER: @seyalco
+
+[VERSION: 1]
+DATE: 2026-12-20
+AUTHOR: @seyalco
+NOTE: Initial deduplicated import into ConTeXt-Awesome
+EXPORT_SHA256: 50547b53086946cf33581622dfed99856f47172873009f058a0a9df6cdae1a25
+RAW_LINK: release://v1.0.0/assets/shared/symbols/uncolored_svg/U_Faces/smile_square.svg
+EXPORT_LINK: release://v1.0.0/assets/shared/symbols/uncolored_svg/U_Faces/smile_square.svg

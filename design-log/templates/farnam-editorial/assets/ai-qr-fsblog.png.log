@@ -1,0 +1,12 @@
+# Asset Ledger Protocol (git-alp) v1
+TARGET_RAW_PATH: templates/farnam-editorial/assets/ai-qr-fsblog.png
+TARGET_EXPORT_PATH: templates/farnam-editorial/assets/ai-qr-fsblog.png
+LAST_APPROVER: @seyalco
+
+[VERSION: 1]
+DATE: 2026-12-20
+AUTHOR: @seyalco
+NOTE: Initial deduplicated import into ConTeXt-Awesome
+EXPORT_SHA256: eb0801c280074fe371bca9e53122bfb94f79d0447a90bf35c0ff733651f0daac
+RAW_LINK: release://v1.0.0/assets/templates/farnam-editorial/assets/ai-qr-fsblog.png
+EXPORT_LINK: release://v1.0.0/assets/templates/farnam-editorial/assets/ai-qr-fsblog.png

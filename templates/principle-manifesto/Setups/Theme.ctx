@@ -1,0 +1,29 @@
+% ------------------------------------------------------------
+% Theme.ctx - Centralized Color Definitions for ConTeXt (LMTX)
+%
+% Define and manage all project colors in one place to keep
+% styles consistent. Update color values here instead of
+% searching through multiple files or environments.
+%
+% Usage:
+%   \input{Theme.ctx}
+%   Use defined colors (colBackground, colMaintext, colHeader)
+%   across your document.
+% ------------------------------------------------------------
+
+% Title Page:
+\definecolor[TitleText]    [h=1E2430]
+\definecolor[TitleStart]   [h=E6C15A]  % Deep warm golden-amber
+\definecolor[TitleEnd]     [h=E67676]  % Coral rose-red, energetic but controlled
+
+% Main text:
+\definecolor[ColBackground][h=F4F6F8]  % پس‌زمینه روشن و آرام
+\definecolor[ColMaintext]  [h=255A34]  % سبز جنگلی عمیق‌تر، خواناتر ولی هنوز طبیعی
+
+% رنگ‌های جدید برای header و footer
+\definecolor[ColHeader]    [h=2D7A4F]  % سبز کم‌رنگ‌تر، هماهنگ با متن اصلی
+\definecolor[ColFooter]    [h=4A6B5C]  % سبز خاکستری، ملایم و خوانا
+\definecolor[ColImportant]  [h=E6953B]  % Warm golden-orange for highlights
+
+
+

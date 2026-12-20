@@ -1,0 +1,83 @@
+\input{../../../shared/SearchPaths.ctx}
+\setuppapersize[A7,landscape]
+\setuplayout
+    [
+      cutspace=2mm,
+      leftmargin=1mm,
+      leftmargindistance=1mm,
+      width=middle,
+      rightmargindistance=1mm,
+      rightmargin=1mm,
+      backspace=2mm,
+      bottomspace=2mm,
+      topspace=2mm,
+      header=4mm,
+      headerdistance=0mm,
+      height=middle,
+      bottomspace=2mm,
+      footer=4mm,
+      footerdistance=0mm,
+    ]
+
+\setupbackground[background=color,background]
+
+%%%%%%%%%%%%%%%%%%%
+\def\Gl{\lower 0.2ex\hbox{\symbol[smile]}}
+
+\definesymbol
+  [smile]
+  [{\scale[width=.5em]{\externalfigure[smile.svg]}}]
+
+
+\definesymbol
+  [sparkles]
+  [{\scale[width=.7em]{\externalfigure[sparkles.svg]}}]
+  
+\def\smile{\sym{\Gl}}
+
+\defineitemgroup[itemizeone]
+\setupitemgroup[itemizeone][columns,two]
+\setupitemgroup[itemizeone][color=blue,inbetween={\blank[2mm]},symbol=smile]
+%%%%%%%%%%%%%%%%%%%
+
+\usemodule[svg]
+
+
+\starttext
+
+hello
+\ruledhbox{
+\startitemizeone
+\item apple
+\item \vl  banana
+\vl \item \vl pe \vl ach
+\item[smile] orange
+\item grapes
+\item lime
+\sym{\symbol[sparkles]} plum
+\sym{\Gl} plu{\glyphyscale 700 \symbol[sparkles]}s
+\item kiwi
+\item mango
+\smile pear
+\item pa\vl\symbol[smile]\hl paya
+\item st\hl rawberry
+\stopitemizeone}
+
+\page
+
+\showstruts
+
+\showglyphs
+
+
+
+test {\glyphxscale 2500 test} test
+
+test {\glyphyscale 700 \symbol[sparkles]} test
+
+test{\glyphxscale 700 \symbol[sparkles]} test
+
+
+test lo{\lower 0.2ex\hbox{\symbol[smile]}}hol \hl test
+g\kern .1em \Gl \kern .1em \Gl\kern .1em gle            
+\stoptext

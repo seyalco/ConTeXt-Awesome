@@ -1,0 +1,12 @@
+# Asset Ledger Protocol (git-alp) v1
+TARGET_RAW_PATH: shared/patterns/creamypattern.png
+TARGET_EXPORT_PATH: shared/patterns/creamypattern.png
+LAST_APPROVER: @seyalco
+
+[VERSION: 1]
+DATE: 2026-12-20
+AUTHOR: @seyalco
+NOTE: Initial deduplicated import into ConTeXt-Awesome
+EXPORT_SHA256: 36d9b3d15b9f0df944be2fb2cd20430dc79b8466c91448c2ba100056c670bd95
+RAW_LINK: release://v1.0.0/assets/shared/patterns/creamypattern.png
+EXPORT_LINK: release://v1.0.0/assets/shared/patterns/creamypattern.png

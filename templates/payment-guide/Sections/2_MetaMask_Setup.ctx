@@ -1,0 +1,74 @@
+\startchapter[reference=setupwallet,title={🏦 Setting Up Your MetaMask Wallet}]
+
+A crypto wallet is like your personal digital bank account. This is a {\bf one-time setup} that takes \lettertilde{}5 minutes.
+
+\startsection[refrence=ggg,title={📱 Installation}]
+
+\startKeyNote{🔑 Official Website ONLY:}
+🔸 Visit: \goto{\type{https://metamask.io}}[url(https://metamask.io)]
+
+🔸 Make sure the domain ends with \type{.io} (not \type{.com}, \type{.net}, etc.)
+
+🔸 Available for: Chrome, Firefox, Brave, Edge, iOS, Android
+\stopKeyNote
+
+\startKeyNote{✅ Download Vertification:}
+
+ {\bf 🔸 Browser:} Install from the official browser extension store.
+ 
+ {\bf 🔸 Mobile:} Download only from App Store or Google Play.
+\stopKeyNote
+
+
+\stopsection
+
+\startsection[title={🔐 Creating Your Wallet:}]
+\startSteps
+🔸 Click {\bf \quotation{Create a new wallet}}
+
+🔸 Create a strong password (this unlocks the app, not your funds)
+\stopSteps
+\stopsection
+
+\startsection[title={🔑 Your Secret Recovery Phrase - THIS IS CRITICAL:}]
+
+{\bf What it is:} 12 words that are the master key to your funds
+
+\startKeyNote{DO:}
+✅ Write on paper in the exact order shown
+
+✅ Store in a physically secure location (safe, lockbox)
+
+✅ Consider making 2 copies in separate locations
+
+✅ Verify you wrote it correctly by typing it back
+\stopKeyNote
+
+\startKeyNote{NEVER:}
+❌ Screenshot or photograph it
+
+❌ Save in cloud storage, email, or notes app
+
+❌ Share with anyone for any reason
+
+❌ Enter it on any website (except MetaMask recovery)
+
+❌ Store it digitally in any form
+\stopKeyNote
+
+
+\startblockquote
+💡 {\bf Think of it like this:} Your Secret Recovery Phrase is like the master key to your house. If someone gets it, they own everything inside. There's no bank to call, no way to reverse it.
+\stopblockquote
+
+\stopsection
+
+\startsection[title={✅ Verification Step:}]
+
+After setup, MetaMask will ask you to confirm your phrase. This ensures you wrote it down correctly. Don't skip this!
+
+{\bf 🎉 Setup Complete!} Your wallet is now ready.
+
+\stopsection
+
+\stopchapter

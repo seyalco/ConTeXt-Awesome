@@ -1,0 +1,53 @@
+%Comments will be deleted after the relevant action is completed
+
+
+% defining head and section style:
+\definecolor[redtitle][h=E01B24]
+\definecolor[untitle][h=F51A32]
+\defineitemgroup[trufal]
+\define\tfchoice{ \hfill {\it a)~True \ b)~False}}
+%اول یک ماکرویی تعریف کن که یک متن true و flase را به گونه و رنگی که میخواهی نمایش دهد حالا از ان ماکرو در تعریف setupitemgroup استفاده کن که بعد هر آیتم این متن را نمایش دهد.
+
+\setupitemgroup[trufal][1][n][margin=1em,color=untitle]
+
+%setting up defaults:
+\setuppapersize[A4][A4]
+
+%starting text:
+\starttext
+%\input{preface}
+\section{questions:}
+\subsection{true or false:}
+after listening, answer the question below:
+\starttrufal
+\item
+Zohreh has invited Mina for her birthday. \tfchoice
+\item
+Maryam will invite Mina to the birthday party. \tfchoice
+\item
+Zohreh and Mina live in the same neighborhood. \tfchoice
+\item
+Maryam's sister isn't available now. \tfchoice
+\stoptrufal
+
+{\it listen and answer question below:}
+
+5. The father and his son are mainly talking about………………….
+a ) the picnic
+b) the food
+c) making kites
+d) playing volleyball
+
+6. Before they played volleyball, they had ……………………..
+a) eaten lunch
+b) drawn a picture
+c) had a barbecue
+d) taken some photographs
+
+7. After they had eaten lunch, they………………………….
+a) played volleyball
+b) flew kites
+8. The boy really enjoyed the picnic.
+c) went homed) rested
+a) Trueb) False
+\stoptext

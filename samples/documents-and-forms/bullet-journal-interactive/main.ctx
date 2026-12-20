@@ -1,0 +1,146 @@
+\input{../../../shared/SearchPaths.ctx}
+\input{FontsLoader.ctx}
+\input{FallbackFonts.ctx}
+\starttypescript [sans] [bjfont]
+  \setups[fallbackfonts]
+  \definefontsynonym [SansRegular] [file:PTSans-Regular.ttf] [features=default]
+  \definefontsynonym [SansBold]    [file:PTSans-Bold.ttf]    [features=default]
+  \definefontsynonym [SansItalic]  [file:PTSans-Italic.ttf]  [features=default]
+\stoptypescript
+\starttypescript [sans] [bjfont]
+  \definebodyfont [default] [ss] [tf=SansRegular sa 1, bf=SansBold sa 1, it=SansItalic sa 1]
+\stoptypescript
+\starttypescript [bjfont]
+  \definetypeface [bjfont] [ss] [sans] [bjfont] [default] [fallbacks=myfallback]
+\stoptypescript
+\setupbodyfont[bjfont,ss]
+
+\setupinteraction[state=start]
+
+% Define colors
+\definecolor[bulletblue][r=0.2,g=0.4,b=0.7]
+\definecolor[lightcream][r=0.98,g=0.97,b=0.95]
+
+% Setup text field style for habits
+\setupfield[habitField][reset,horizontal][
+  width=8mm,
+  height=6mm,
+  frame=on,
+  framecolor=bulletblue,
+  background=color,
+  backgroundcolor=lightcream,
+  option=printable,
+  align=middle,
+  offset=1mm
+]
+
+% Define habit tracker as text fields with default empty/checkmark
+\definefield[Habit1][line][habitField][][☐]
+\definefield[Habit2][line][habitField][][☐]
+\definefield[Habit3][line][habitField][][☐]
+\definefield[Habit4][line][habitField][][☐]
+\definefield[Habit5][line][habitField][][☐]
+
+\starttext
+
+\startalignment[middle]
+{\tfc\bf 🎯 Habit Tracker}
+\blank[small]
+{\tfb Date: 1404/07/19}
+\stopalignment
+
+\blank[big]
+
+\startframedtext[width=broad,frame=on,framecolor=bulletblue,background=color,backgroundcolor=lightcream]
+{\tfb\bf Daily Habits}
+\blank[small]
+{\tfx (Click box and type ☑ to mark as done)}
+\blank[medium]
+
+\bTABLE[frame=off,width=fit,offset=3mm]
+\bTR
+  \bTD \field[Habit1] \eTD
+  \bTD Morning Exercise \eTD
+\eTR
+\bTR
+  \bTD \field[Habit2] \eTD
+  \bTD Read 30 minutes \eTD
+\eTR
+\bTR
+  \bTD \field[Habit3] \eTD
+  \bTD Drink 8 glasses water \eTD
+\eTR
+\bTR
+  \bTD \field[Habit4] \eTD
+  \bTD Meditation \eTD
+\eTR
+\bTR
+  \bTD \field[Habit5] \eTD
+  \bTD Journal writing \eTD
+\eTR
+\eTABLE
+
+\stopframedtext
+
+\blank[big]
+
+\startalignment[middle]
+{\it\tfx Click boxes and replace ☐ with ☑ to track • Build consistency! 🌟}
+\stopalignment
+
+\stoptext
+
+
+\setupinteraction[state=start]
+
+% Define colors
+\definecolor[bulletblue][r=0.2,g=0.4,b=0.7]
+\definecolor[lightcream][r=0.98,g=0.97,b=0.95]
+
+% Setup checkbox field style
+\setupfield[checkboxField][reset][
+  width=4mm,
+  height=4mm,
+  frame=on,
+  framecolor=bulletblue,
+  option=printable
+]
+
+% Define habit tracker checkboxes
+\definefield[Habit1][check][checkboxField][][no]
+\definefield[Habit2][check][checkboxField][][no]
+\definefield[Habit3][check][checkboxField][][no]
+\definefield[Habit4][check][checkboxField][][no]
+\definefield[Habit5][check][checkboxField][][no]
+
+\starttext
+
+\startalignment[middle]
+{\tfc\bf 🎯 Habit Tracker}
+\blank[small]
+{\tfb Date: 1404/07/19}
+\stopalignment
+
+\blank[big]
+
+\startframedtext[width=broad,frame=on,framecolor=bulletblue,background=color,backgroundcolor=lightcream]
+{\tfb\bf Daily Habits}
+\blank[medium]
+
+\startitemize[packed]
+\item \field[Habit1] Morning Exercise
+\item \field[Habit2] Read 30 minutes
+\item \field[Habit3] Drink 8 glasses water
+\item \field[Habit4] Meditation
+\item \field[Habit5] Journal writing
+\stopitemize
+\stopframedtext
+
+\blank[big]
+
+\startalignment[middle]
+{\it\tfx Click on checkboxes to track your habits • Build consistency! 🌟}
+\stopalignment
+
+\stoptext
+

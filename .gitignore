@@ -1,0 +1,22 @@
+# Build & generated artifacts (published via GitHub Releases, never committed to Git)
+.build/
+outputs/
+*.pdf
+*.tuc
+*.synctex.gz
+*.aux
+*.bbl
+*.blg
+*.tmp
+*.bak
+*~
+#*#
+.#*
+__pycache__/
+*.pyc
+.DS_Store
+
+# Ignore TeX compile logs everywhere EXCEPT ALP asset ledgers under design-log/
+*.log
+!design-log/
+!design-log/**/*.log

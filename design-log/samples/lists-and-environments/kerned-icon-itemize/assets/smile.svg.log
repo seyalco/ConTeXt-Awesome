@@ -1,0 +1,12 @@
+# Asset Ledger Protocol (git-alp) v1
+TARGET_RAW_PATH: samples/lists-and-environments/kerned-icon-itemize/assets/smile.svg
+TARGET_EXPORT_PATH: samples/lists-and-environments/kerned-icon-itemize/assets/smile.svg
+LAST_APPROVER: @seyalco
+
+[VERSION: 1]
+DATE: 2026-12-20
+AUTHOR: @seyalco
+NOTE: Initial deduplicated import into ConTeXt-Awesome
+EXPORT_SHA256: 4f374d12edb92fbb27b782d38d44ee02faddb7d8254df0814e3ada4420d1d23c
+RAW_LINK: release://v1.0.0/assets/samples/lists-and-environments/kerned-icon-itemize/assets/smile.svg
+EXPORT_LINK: release://v1.0.0/assets/samples/lists-and-environments/kerned-icon-itemize/assets/smile.svg

@@ -1,0 +1,155 @@
+% =========================================
+% File: Setups.ctx
+% Purpose: General template settings
+% =========================================
+
+% ---------- General Settings ------------
+\setuppapersize[B5]
+\setupinteraction[state=start]
+
+
+% ---------- Paragraph & Line Spacing ----
+\setupwhitespace[halfline]        % Paragraph spacing
+\setupinterlinespace[line=3.4ex]  % Line spacing
+%\setuptolerance[strict]
+
+
+% ---------- Defined Highlights ----------
+\definehighlight[Important] [style=FontImportant, color=ColImportant]
+
+% ---------- Fancy Heads ----------
+
+\definehead
+  [fancysubject] 
+  [subject]      
+
+\setuphead
+  [fancysubject]  
+  [
+    align=center,  
+    style=\bfc,    
+    before={\blank[big]},  
+    after={\blank[2*big]},
+  ]
+
+
+% ---------- Horizontal Item List --------
+\defineconversion[EmojNum]
+  [1,
+   {\symbol[Faces:smiling]},
+   {\symbol[U_Faces:smile_square]},
+   {\symbol[Fruits:grape]}
+  ]
+
+\defineitemgroup[Horizontal]
+\setupitemgroup[Horizontal][each]
+  [EmojNum, packed, columns, three]
+  [color=blue,
+   %command=\Important,   
+   stopper=,
+   leftmargin=5mm,]
+
+
+% ---------- Poem Environment ------------
+
+%Experimental:
+\setuphead
+  [chapter]
+  [style={\sbd},
+  number=no]  
+
+\setuphead[section]
+  [after={\blank[medium]},
+  style={\sba},
+  sectionsegments=section,
+  distance=0.5em]
+
+\startuseMPgraphic{PatternBackground}
+
+draw OverlayBox 
+    withpattern (
+        btex \externalfigure[creamypattern.png][width=30mm] etex
+    );
+
+\stopuseMPgraphic
+
+\defineoverlay[PatternBackground][\useMPgraphic{PatternBackground}]
+
+\defineframedtext[PatternFrameBordered][
+    width=0.9\textwidth,
+    height=fit,
+    frame=on,
+    framecolor=darkred,
+    rulethickness=2pt,
+    background=PatternBackground,
+    location=middle,
+    offset=4mm,
+    style={\lf
+           \setupwhitespace[3mm]
+           \setuptolerance[verytolerant,stretch]
+           \setupalign[hz,hanging]},  % بهبود تایپوگرافی
+    align=normal,                     % یا: {width,tolerant}
+    before={\blank[1cm]},
+    after={\blank[1cm]}
+]
+
+
+\usecolors[crayola]
+
+\definecolor[SoftCream][h=F57C00]
+\definecolor[SoftRed][h=E74C3C]
+\definecolor[SoftGreen][h=27AE60]
+\definecolor[SoftGray][h=7F8C8D]
+
+\definehighlight[key]
+  [style=\ss\md,         % Sans-serif bold
+  color=SoftCream,
+  before=\space,
+  after=\space]
+
+\definehighlight[warn]
+  [style=\ss\bf,         % Sans-serif italic
+   color=SoftRed]
+
+\definehighlight[advice]
+  [style=\ss\sb,         % Sans-serif italic
+  color=BlueIII]
+  
+\definehighlight[concept]
+  [style=\sb,            % Sans-serif regular
+   color=SoftGreen]
+
+\definehighlight[note]
+  [style=\eb,            % Italic
+   color=SoftRed]
+
+%%%%%%%%
+\setupinteraction[
+  state=start,
+  style=\warn,
+]
+
+\define[1]\KeyNoteHead{#1\blank[2ex]}
+
+\definedescription
+  [KeyNote]
+  [alternative=hanging,
+   width=\textwidth,    
+   margin=1em,
+   headstyle=\concept,
+   headcommand=\KeyNoteHead,
+   before={\blank[big]\begingroup\setupwhitespace[small]},
+   after={\endgroup\blank}]
+
+\defineitemgroup[StepList]
+\defineconversion[orangediamond][🔸,🔸,🔸]
+\setupitemgroup[StepList][1][n][
+  inbetween={\blank[small]},
+  color=blue, style=\bf,
+]
+
+\setupitemgroup[StepList][2][orangediamond][inbetween={\blank[halfline]},stopper=, distance=0.1em]
+
+% =========================================
+% END OF FILE
+% =========================================

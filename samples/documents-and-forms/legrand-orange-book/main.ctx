@@ -1,0 +1,29 @@
+\input{setups}
+
+\starttext
+
+\startstandardmakeup
+\midaligned{
+\framed[frame=off,width=220mm,height=5.5cm,background=beta]{
+
+{\tfd \bf \spaceskip .4em The search for a Title}
+\blank[1cm]
+
+\midaligned{\kerncharacters[0.14]{\tfa \bf
+A Profound Subtitle}}
+
+\blank[1cm]
+\midaligned{\tfc \bf \spaceskip .4em  Dr. john smith}
+}}
+
+\stopstandardmakeup
+
+\startbodymatter
+
+%\definedfont[file:Mikhak-DS1-ExtraLight.ttf]
+hello world!
+\stopbodymatter
+
+
+
+\stoptext

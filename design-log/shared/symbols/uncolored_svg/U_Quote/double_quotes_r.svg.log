@@ -1,0 +1,12 @@
+# Asset Ledger Protocol (git-alp) v1
+TARGET_RAW_PATH: shared/symbols/uncolored_svg/U_Quote/double_quotes_r.svg
+TARGET_EXPORT_PATH: shared/symbols/uncolored_svg/U_Quote/double_quotes_r.svg
+LAST_APPROVER: @seyalco
+
+[VERSION: 1]
+DATE: 2026-12-20
+AUTHOR: @seyalco
+NOTE: Initial deduplicated import into ConTeXt-Awesome
+EXPORT_SHA256: 00101b9f7a5a8842a7c5883854b51f3ceb0270a1b98f87434d2b9cbcdd8c0044
+RAW_LINK: release://v1.0.0/assets/shared/symbols/uncolored_svg/U_Quote/double_quotes_r.svg
+EXPORT_LINK: release://v1.0.0/assets/shared/symbols/uncolored_svg/U_Quote/double_quotes_r.svg

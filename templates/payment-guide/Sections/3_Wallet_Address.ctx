@@ -1,0 +1,29 @@
+\startchapter[reference=walletaddress,title={📍 Finding Your Wallet Address (Polygon)},refrence=setupwallet]
+
+Your wallet address is like your account number - it's public and safe to share for receiving payments.
+
+\startsection[title={Open MetaMask}]
+
+▶ Make sure {\bf Polygon Mainnet} is selected in the network dropdown.
+
+\startHint{📌 Note:} If you {\bf don't see the Polygon network}: In the {\bf Tokens} view, tap the {\bf All Networks} dropdown and add {\bf Polygon Mainnet}.
+\stopHint
+
+\stopsection
+
+\startsection[title={Get Your Address}]
+
+\startSteps
+👆 Click {\bf Receive} in MetaMask.
+
+📋 Your wallet address will be shown --- you can copy it directly.
+\stopSteps
+
+
+\startHint{💡 Hint:}
+The same address works for receiving all Polygon tokens, including {\bf USDC} and {\bf POL}.
+\stopHint
+
+\stopsection
+
+\stopchapter
